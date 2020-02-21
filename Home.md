@@ -1,0 +1,1 @@
+Diction is a data dictionary library for Clojure.
