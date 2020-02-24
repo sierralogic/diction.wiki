@@ -1,5 +1,5 @@
-# Zylophones
-*generated: Mon Feb 24 14:27:54 PST 2020*
+# Cylophones
+*generated: Mon Feb 24 15:46:05 PST 2020*
 
 ## Document Index
 
@@ -62,461 +62,6 @@
 - <a href="#vendor_name">vendor/name</a>
 
 
-## Summary
-
-
-### ID
-
-- **Description**: "MongoDB identifier"
-- **ID**: <a href="#_id">_id</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#item">item</a>, <a href="#region">region</a> ]
-- **Type**: string
-
-
-### Active
-
-- **Description**: "Active flag (true/false)"
-- **ID**: <a href="#active">active</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#item">item</a>, <a href="#region">region</a> ]
-- **Type**: boolean
-
-
-### Additional Charge
-
-- **Description**: "Additional charge"
-- **Fields**: [ <a href="#amount">amount</a>, <a href="#charge_id">charge_id</a>, <a href="#charge_type">charge_type</a>, <a href="#charge_unit">charge_unit</a>, <a href="#label">label</a> ]
-- **ID**: <a href="#additional_charge">additional_charge</a>
-- **Required Unqualified**: [ <a href="#label">label</a>, <a href="#amount">amount</a>, <a href="#charge_type">charge_type</a>, <a href="#charge_unit">charge_unit</a>, <a href="#charge_id">charge_id</a> ]
-- **Type**: document
-
-
-### Additional Charges
-
-- **Description**: "Additional charges"
-- **Element**: additional_charge
-- **ID**: <a href="#additional_charges">additional_charges</a>
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
-- **Type**: vector
-
-
-### Address
-
-- **Description**: "Street address"
-- **ID**: <a href="#address">address</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Address2
-
-- **Description**: "Optional address line (used for units/numbers)"
-- **ID**: <a href="#address2">address2</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Amount
-
-- **Description**: "Amount in currency"
-- **ID**: <a href="#amount">amount</a>
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: double
-
-
-### Area
-
-- **Description**: "Geo JSON area"
-- **Fields**: [ <a href="#geo_coordinates">geo/coordinates</a>, <a href="#geo_type">geo/type</a> ]
-- **ID**: <a href="#area">area</a>
-- **Referenced By**: [ <a href="#region">region</a> ]
-- **Required Unqualified**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
-- **Type**: document
-
-
-### Categories
-
-- **Description**: "Categories"
-- **Element**: category
-- **ID**: <a href="#categories">categories</a>
-- **Type**: vector
-
-
-### Category
-
-- **Description**: "Category"
-- **ID**: <a href="#category">category</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: string
-
-
-### Charge ID
-
-- **Description**: "Charge Identifier"
-- **ID**: <a href="#charge_id">charge_id</a>
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: string
-
-
-### Charge Type
-
-- **Description**: "Charge Type"
-- **ID**: <a href="#charge_type">charge_type</a>
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: enum
-- **Values**: [ "tax", "fee" ]
-
-
-### Charge Unit
-
-- **Description**: "Charge Unit ($/#)"
-- **ID**: <a href="#charge_unit">charge_unit</a>
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: enum
-- **Values**: [ "%", "$" ]
-
-
-### City
-
-- **Description**: "City/village"
-- **ID**: <a href="#city">city</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Contact
-
-- **Description**: "Contact info"
-- **ID**: <a href="#contact">contact</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Country
-
-- **Description**: "Country/nation"
-- **ID**: <a href="#country">country</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Description
-
-- **Description**: "Description..."
-- **ID**: <a href="#description">description</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#region">region</a> ]
-- **Type**: string
-
-
-### EIN
-
-- **Description**: "EIN IRS tax identifier"
-- **ID**: <a href="#ein">ein</a>
-- **Type**: string
-
-
-### Email
-
-- **Description**: "Email address"
-- **ID**: <a href="#email">email</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Image ID
-
-- **Description**: "Cloudinary image id"
-- **ID**: <a href="#image_id">image_id</a>
-- **Type**: string
-
-
-### Image IDs
-
-- **Description**: "Vector of image ids."
-- **Element**: image_id
-- **ID**: <a href="#image_ids">image_ids</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: vector
-
-
-### Item
-
-- **Description**: "Inventory item"
-- **Fields**: [ <a href="#_id">_id</a>, <a href="#active">active</a>, <a href="#additional_charges">additional_charges</a>, <a href="#category">category</a>, <a href="#image_ids">image_ids</a>, <a href="#label">label</a>, <a href="#metro">metro</a>, <a href="#subcategory">subcategory</a>, <a href="#tags">tags</a>, <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a>, <a href="#use_type">use_type</a>, <a href="#visible_on_listing">visible_on_listing</a>, <a href="#item_vendors">item/vendors</a>, <a href="#ref_regions">ref/regions</a> ]
-- **ID**: <a href="#item">item</a>
-- **Optional Unqualified**: [ <a href="#image_ids">image_ids</a>, <a href="#additional_charges">additional_charges</a>, <a href="#metro">metro</a>, <a href="#use_type">use_type</a>, <a href="#tags">tags</a>, <a href="#ref_regions">ref/regions</a>, <a href="#item_vendors">item/vendors</a> ]
-- **Required Unqualified**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#category">category</a>, <a href="#subcategory">subcategory</a>, <a href="#active">active</a>, <a href="#visible_on_listing">visible_on_listing</a>, <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a> ]
-- **Type**: document
-
-
-### Label
-
-- **Description**: "Label"
-- **ID**: <a href="#label">label</a>
-- **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a>, <a href="#additional_charge">additional_charge</a> ]
-- **Type**: string
-
-
-### Latitude
-
-- **Description**: "Latitude geo"
-- **ID**: <a href="#latitude">latitude</a>
-- **Type**: double
-
-
-### Long Lat
-
-- **Description**: "Longitude and latitude pair"
-- **Elements**: [ longitude, latitude ]
-- **ID**: <a href="#long_lat">long-lat</a>
-- **Type**: tuple
-
-
-### Long Lats
-
-- **Description**: "List of longitude/latitude pairs."
-- **Element**: long-lat
-- **ID**: <a href="#long_lats">long-lats</a>
-- **Type**: vector
-
-
-### Longitude
-
-- **Description**: "Longitude geo (-180 - 180)"
-- **ID**: <a href="#longitude">longitude</a>
-- **Type**: double
-
-
-### Metro
-
-- **Description**: "Metro areas"
-- **ID**: <a href="#metro">metro</a>
-- **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a> ]
-- **Type**: enum
-- **Values**: [ "LAMetro", "NYMetro", "SFBay" ]
-
-
-### Metros
-
-- **Description**: "Set of metro areas"
-- **Element**: metro
-- **ID**: <a href="#metros">metros</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: set
-
-
-### Moid
-
-- **Description**: "MongoDB string id"
-- **ID**: <a href="#moid">moid</a>
-- **Type**: string
-
-
-### Phone
-
-- **Description**: "Phone number"
-- **ID**: <a href="#phone">phone</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Region
-
-- **Description**: "Region with geo JSON polygon"
-- **Fields**: [ <a href="#_id">_id</a>, <a href="#active">active</a>, <a href="#area">area</a>, <a href="#description">description</a>, <a href="#label">label</a>, <a href="#metro">metro</a>, <a href="#tags">tags</a> ]
-- **ID**: <a href="#region">region</a>
-- **Optional Unqualified**: [ <a href="#tags">tags</a> ]
-- **Required Unqualified**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#active">active</a>, <a href="#area">area</a>, <a href="#metro">metro</a>, <a href="#description">description</a> ]
-- **Type**: document
-
-
-### Service Area
-
-- **Description**: "Service area as geo JSON polygon"
-- **Fields**: [ <a href="#geo_coordinates">geo/coordinates</a>, <a href="#geo_type">geo/type</a> ]
-- **ID**: <a href="#service_area">service_area</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Required Unqualified**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
-- **Type**: document
-
-
-### State
-
-- **Description**: "State/province"
-- **ID**: <a href="#state">state</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Subcategory
-
-- **Description**: "Sub-Category"
-- **ID**: <a href="#subcategory">subcategory</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: string
-
-
-### Tag
-
-- **Description**: "Smart tag"
-- **ID**: <a href="#tag">tag</a>
-- **Type**: string
-
-
-### Tags
-
-- **Description**: "Smart tags"
-- **Element**: tag
-- **ID**: <a href="#tags">tags</a>
-- **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a> ]
-- **Type**: set
-
-
-### Tax ID
-
-- **Description**: "Tax Identifier"
-- **ID**: <a href="#tax_id">tax_id</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Unit Cost
-
-- **Description**: "Cost per unit"
-- **ID**: <a href="#unit_cost">unit_cost</a>
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
-- **Type**: double
-
-
-### Unit Cost Basis
-
-- **Description**: "Basis for unit cost"
-- **ID**: <a href="#unit_cost_basis">unit_cost_basis</a>
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
-- **Type**: enum
-- **Values**: [ "per_person", "per_unit" ]
-
-
-### Use Type
-
-- **Description**: "Use type for items"
-- **ID**: <a href="#use_type">use_type</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: enum
-- **Values**: [ "Production", "Off-Site", "Event" ]
-
-
-### Vendor
-
-- **Description**: "Vendors information"
-- **Fields**: [ <a href="#_id">_id</a>, <a href="#active">active</a>, <a href="#address">address</a>, <a href="#address2">address2</a>, <a href="#city">city</a>, <a href="#contact">contact</a>, <a href="#country">country</a>, <a href="#description">description</a>, <a href="#email">email</a>, <a href="#metros">metros</a>, <a href="#phone">phone</a>, <a href="#service_area">service_area</a>, <a href="#state">state</a>, <a href="#tax_id">tax_id</a>, <a href="#zip">zip</a>, <a href="#vendor_name">vendor/name</a> ]
-- **ID**: <a href="#vendor">vendor</a>
-- **Optional Unqualified**: [ <a href="#address2">address2</a>, <a href="#service_area">service_area</a>, <a href="#country">country</a>, <a href="#metros">metros</a>, <a href="#tax_id">tax_id</a> ]
-- **Required Unqualified**: [ <a href="#_id">_id</a>, <a href="#vendor_name">vendor/name</a>, <a href="#active">active</a>, <a href="#description">description</a>, <a href="#contact">contact</a>, <a href="#address">address</a>, <a href="#city">city</a>, <a href="#state">state</a>, <a href="#zip">zip</a>, <a href="#email">email</a>, <a href="#phone">phone</a> ]
-- **Type**: document
-
-
-### Visible On Listing
-
-- **Description**: "Will item be visible on the listing"
-- **ID**: <a href="#visible_on_listing">visible_on_listing</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: boolean
-
-
-### Zip
-
-- **Description**: "Zip/postal code"
-- **ID**: <a href="#zip">zip</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
-
-### Geo/coordinates
-
-- **Description**: "List of geo polygons"
-- **Element**: geo/polygon
-- **ID**: <a href="#geo_coordinates">geo/coordinates</a>
-- **Referenced By**: [ <a href="#area">area</a>, <a href="#service_area">service_area</a> ]
-- **Type**: vector
-
-
-### Geo/polygon
-
-- **Description**: "List of lat/longs"
-- **Element**: long-lats
-- **ID**: <a href="#geo_polygon">geo/polygon</a>
-- **Type**: vector
-
-
-### Geo/type
-
-- **Description**: "Geo JSON type"
-- **ID**: <a href="#geo_type">geo/type</a>
-- **Referenced By**: [ <a href="#area">area</a>, <a href="#service_area">service_area</a> ]
-- **Type**: enum
-- **Values**: [ "Multipolygon" ]
-
-
-### Vendor (internal To Item)
-
-- **Description**: "Vendor ID"
-- **Fields**: [ <a href="#additional_charges">additional_charges</a>, <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a>, <a href="#ref_region">ref/region</a>, <a href="#ref_vendor">ref/vendor</a> ]
-- **ID**: <a href="#item_vendor">item/vendor</a>
-- **Label**: "Vendor (internal to Item)"
-- **Optional Unqualified**: [ <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a>, <a href="#additional_charges">additional_charges</a> ]
-- **Required Unqualified**: [ <a href="#ref_vendor">ref/vendor</a>, <a href="#ref_region">ref/region</a> ]
-- **Type**: document
-
-
-### Item/vendors
-
-- **Description**: "List of vendors per item"
-- **Element**: item/vendor
-- **ID**: <a href="#item_vendors">item/vendors</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: vector
-
-
-### Ref/region
-
-- **Description**: "Region id"
-- **ID**: <a href="#ref_region">ref/region</a>
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a> ]
-- **Type**: string
-
-
-### Ref/regions
-
-- **Description**: "List of region ids"
-- **Element**: ref/region
-- **ID**: <a href="#ref_regions">ref/regions</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: vector
-
-
-### Ref/vendor
-
-- **Description**: "Vendor id"
-- **ID**: <a href="#ref_vendor">ref/vendor</a>
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a> ]
-- **Type**: string
-
-
-### Ref/vendors
-
-- **Description**: "List of vendor ids"
-- **Element**: ref/vendor
-- **ID**: <a href="#ref_vendors">ref/vendors</a>
-- **Type**: vector
-
-
-### Vendor/name
-
-- **Description**: "Vendor name"
-- **ID**: <a href="#vendor_name">vendor/name</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-
 ## Documents
 
 <a name="additional_charge"></a>
@@ -528,15 +73,14 @@
 - **ID**: <a href="#additional_charge">additional_charge</a>
 - **Required (Unqualified)**: [ <a href="#label">label</a>, <a href="#amount">amount</a>, <a href="#charge_type">charge_type</a>, <a href="#charge_unit">charge_unit</a>, <a href="#charge_id">charge_id</a> ]
 - **Type**: document
-- **Example**:
-
+- **Example** (required and optional field(s)):
 ```json
 {
-  "label" : "Label 99",
-  "amount" : 1.23,
+  "amount" : 43.23,
+  "charge_id" : "7c8bf8f1744738debdf563fd",
   "charge_type" : "fee",
-  "charge_unit" : "%",
-  "charge_id" : "b12073589f2f11f1185baa87"
+  "charge_unit" : "$",
+  "label" : "Label1"
 }
 ```
 
@@ -550,12 +94,11 @@
 - **Referenced By**: [ <a href="#region">region</a> ]
 - **Required (Unqualified)**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
 - **Type**: document
-- **Example**:
-
+- **Example** (required and optional field(s)):
 ```json
 {
-  "type" : "Multipolygon",
-  "coordinates" : [ [ [ [ 153.58376899411053, -8.3824248584977 ] ], [ [ 168.28946978060924, -66.23300056369047 ] ] ] ]
+  "coordinates" : [ [ [ [ 144.3307549173278, 45.571597471206104 ] ] ] ],
+  "type" : "Multipolygon"
 }
 ```
 
@@ -569,61 +112,66 @@
 - **Optional (Unqualified)**: [ <a href="#image_ids">image_ids</a>, <a href="#additional_charges">additional_charges</a>, <a href="#metro">metro</a>, <a href="#use_type">use_type</a>, <a href="#tags">tags</a>, <a href="#ref_regions">ref/regions</a>, <a href="#item_vendors">item/vendors</a> ]
 - **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#category">category</a>, <a href="#subcategory">subcategory</a>, <a href="#active">active</a>, <a href="#visible_on_listing">visible_on_listing</a>, <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a> ]
 - **Type**: document
-- **Example**:
-
+- **Example** (required and optional field(s)):
 ```json
 {
-  "category" : "Breakfast",
-  "tags" : [ "tag3" ],
-  "_id" : "d0c56d42b7b2cbe07c316478",
+  "_id" : "33c28bee6650936275ada944",
+  "active" : false,
   "additional_charges" : [ {
-    "label" : "Label2",
-    "amount" : 99.32,
+    "amount" : 1.23,
+    "charge_id" : "4d3e09f0a1eedd49484b2541",
     "charge_type" : "fee",
-    "charge_unit" : "%",
-    "charge_id" : "14a4d3ce540a2cad116e28f5"
+    "charge_unit" : "$",
+    "label" : "Label2"
   } ],
-  "subcategory" : "Subcat99",
-  "regions" : [ "9a3c2d250e5acfb08f3df701", "d7feecb78755a22134c00150" ],
+  "category" : "Lunch",
+  "image_ids" : [ "yCqqL", "r8LyB", "vY8iXv", "YKm-o=6S", "DSdXx", "SOceXQt", "Hxqe" ],
+  "label" : "Label 99",
+  "metro" : "NYMetro",
+  "regions" : [ "9256350f295d6cd02e77c7af", "cdbf847b7d89c114d219971b", "900ab7c147d5ee5c446e7ac1" ],
+  "subcategory" : "Subcat1",
+  "tags" : [ "tag3", "tag99" ],
   "unit_cost" : 1.23,
-  "image_ids" : [ "JS+s8T", "HnUZM", "KUSh+", "2+M5X", "681EN", "Ujbg26", "E32Tas1", "S5V4F" ],
-  "unit_cost_basis" : "per_person",
+  "unit_cost_basis" : "per_unit",
+  "use_type" : "Event",
   "vendors" : [ {
-    "vendor" : "058bc2472dd0dc014eb4d3fc",
-    "region" : "ce76ee201ad661a7004728d7",
-    "unit_cost" : 1.23,
-    "unit_cost_basis" : "per_person",
     "additional_charges" : [ {
-      "label" : "Label 99",
       "amount" : 99.32,
+      "charge_id" : "1bc3b29c9f601b802195145e",
       "charge_type" : "fee",
       "charge_unit" : "$",
-      "charge_id" : "4fd082a127e06db4fb0375df"
+      "label" : "Label1"
     }, {
-      "label" : "Label 99",
       "amount" : 43.23,
-      "charge_type" : "fee",
-      "charge_unit" : "$",
-      "charge_id" : "25104c2a0a797ce51a8e4971"
-    } ]
-  }, {
-    "vendor" : "dcd994fae6c972bdaf9d31a3",
-    "region" : "c5174ac799522472ed9199a8",
-    "unit_cost" : 1.23,
-    "unit_cost_basis" : "per_person",
-    "additional_charges" : [ {
-      "label" : "Label 99",
-      "amount" : 99.32,
+      "charge_id" : "7a00673aa4ce5bfde80d76e9",
       "charge_type" : "tax",
       "charge_unit" : "$",
-      "charge_id" : "a7799f8c12949ab2e0b03c33"
-    } ]
+      "label" : "Label2"
+    }, {
+      "amount" : 43.23,
+      "charge_id" : "0da26acc4d8e8b37be3a27c7",
+      "charge_type" : "tax",
+      "charge_unit" : "%",
+      "label" : "Label1"
+    } ],
+    "region" : "d198f145b9c14a6718523f3a",
+    "unit_cost" : 1.23,
+    "unit_cost_basis" : "per_person",
+    "vendor" : "92f7bd808b89711de8997dc5"
+  }, {
+    "additional_charges" : [ {
+      "amount" : 99.32,
+      "charge_id" : "5670b96484fc778224e4a2a3",
+      "charge_type" : "tax",
+      "charge_unit" : "%",
+      "label" : "Label2"
+    } ],
+    "region" : "38be74990098575c1cb98bba",
+    "unit_cost" : 32.32,
+    "unit_cost_basis" : "per_unit",
+    "vendor" : "fad367911a2fe3d3070d15a2"
   } ],
-  "active" : true,
-  "label" : "Label2",
-  "visible_on_listing" : true,
-  "use_type" : "Event",
-  "metro" : "SFBay"
+  "visible_on_listing" : false
 }
 ```
 
@@ -637,20 +185,19 @@
 - **Optional (Unqualified)**: [ <a href="#tags">tags</a> ]
 - **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#active">active</a>, <a href="#area">area</a>, <a href="#metro">metro</a>, <a href="#description">description</a> ]
 - **Type**: document
-- **Example**:
-
+- **Example** (required and optional field(s)):
 ```json
 {
-  "_id" : "a5b3afa67c3c0e77663ec08c",
-  "label" : "Label1",
+  "_id" : "dce12048a2c591c4129e71f5",
   "active" : false,
   "area" : {
-    "type" : "Multipolygon",
-    "coordinates" : [ [ [ [ -17.375772667463536, -86.24952034748601 ] ] ] ]
+    "coordinates" : [ [ [ [ -109.45557488540423, -17.4253437467694 ] ], [ [ 21.561823056028146, 64.55590013740502 ] ] ] ],
+    "type" : "Multipolygon"
   },
-  "metro" : "LAMetro",
-  "description" : "Another description",
-  "tags" : [ "tag4", "tag99" ]
+  "description" : "Something descriptive",
+  "label" : "Label 99",
+  "metro" : "NYMetro",
+  "tags" : [ "tag2" ]
 }
 ```
 
@@ -664,12 +211,11 @@
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Required (Unqualified)**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
 - **Type**: document
-- **Example**:
-
+- **Example** (required and optional field(s)):
 ```json
 {
-  "type" : "Multipolygon",
-  "coordinates" : [ [ [ [ -162.6538632031705, -27.352297165786247 ] ] ] ]
+  "coordinates" : [ [ [ [ 166.7886135713921, 47.934318950466235 ] ], [ [ 84.50090098612299, 51.095421110176204 ] ] ] ],
+  "type" : "Multipolygon"
 }
 ```
 
@@ -683,29 +229,28 @@
 - **Optional (Unqualified)**: [ <a href="#address2">address2</a>, <a href="#service_area">service_area</a>, <a href="#country">country</a>, <a href="#metros">metros</a>, <a href="#tax_id">tax_id</a> ]
 - **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#vendor_name">vendor/name</a>, <a href="#active">active</a>, <a href="#description">description</a>, <a href="#contact">contact</a>, <a href="#address">address</a>, <a href="#city">city</a>, <a href="#state">state</a>, <a href="#zip">zip</a>, <a href="#email">email</a>, <a href="#phone">phone</a> ]
 - **Type**: document
-- **Example**:
-
+- **Example** (required and optional field(s)):
 ```json
 {
-  "description" : "This is descriptive",
-  "_id" : "9b87f88c57cba1d1707fe9b6",
-  "address" : "1A Unicorn Way",
-  "email" : "mulan@cater.io",
-  "phone" : "(555) 555-1212",
-  "name" : "Bars and Bells",
-  "city" : "Philadelphia",
-  "state" : "NY",
-  "tax_id" : "29-6318873",
-  "address2" : "Unit 101",
-  "zip" : "31598",
+  "_id" : "de6daffff29570709ac9c2f3",
   "active" : false,
-  "service_area" : {
-    "type" : "Multipolygon",
-    "coordinates" : [ [ [ [ 144.93058779709196, 70.74546126590428 ] ] ] ]
-  },
-  "metros" : [ "NYMetro", "SFBay" ],
+  "address" : "245 West 52nd",
+  "address2" : "Unit 101",
+  "city" : "San Francisco",
   "contact" : "Jane Doe",
-  "country" : "US"
+  "country" : "US",
+  "description" : "Something descriptive",
+  "email" : "mulan@cater.io",
+  "metros" : [ "NYMetro", "SFBay" ],
+  "name" : "Acme Hospitality",
+  "phone" : "(555) 555-1212",
+  "service_area" : {
+    "coordinates" : [ [ [ [ 89.93239174930437, -83.82815949484814 ] ], [ [ -64.23968522017107, 66.97201251537149 ] ], [ [ -116.83956041153115, -87.84953209921369 ] ] ] ],
+    "type" : "Multipolygon"
+  },
+  "state" : "TX",
+  "tax_id" : "99-5702387",
+  "zip" : "35125"
 }
 ```
 
@@ -720,21 +265,26 @@
 - **Optional (Unqualified)**: [ <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a>, <a href="#additional_charges">additional_charges</a> ]
 - **Required (Unqualified)**: [ <a href="#ref_vendor">ref/vendor</a>, <a href="#ref_region">ref/region</a> ]
 - **Type**: document
-- **Example**:
-
+- **Example** (required and optional field(s)):
 ```json
 {
-  "vendor" : "4451a83ae3ab80d8df535a79",
-  "region" : "9c61554c5387abcebb92f91c",
-  "unit_cost" : 32.32,
-  "unit_cost_basis" : "per_unit",
   "additional_charges" : [ {
-    "label" : "Label 99",
-    "amount" : 99.32,
-    "charge_type" : "fee",
+    "amount" : 1.23,
+    "charge_id" : "876043db4428b5cbc2cc0baa",
+    "charge_type" : "tax",
     "charge_unit" : "$",
-    "charge_id" : "bf60b156b3a166a0489b4824"
-  } ]
+    "label" : "Label2"
+  }, {
+    "amount" : 99.32,
+    "charge_id" : "54b1e5332fbd991d13bc14fa",
+    "charge_type" : "tax",
+    "charge_unit" : "%",
+    "label" : "Label1"
+  } ],
+  "region" : "90c438b306cf105d73abb651",
+  "unit_cost" : 99.32,
+  "unit_cost_basis" : "per_unit",
+  "vendor" : "2b508fa75347ae5cc12503c6"
 }
 ```
 
@@ -754,9 +304,8 @@
 - **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#item">item</a>, <a href="#region">region</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"47c8617ce4fab965a4e5c659"
+"1561576a29c7783049da12b8"
 ```
 
 <a name="active"></a>
@@ -770,7 +319,6 @@
 - **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#item">item</a>, <a href="#region">region</a> ]
 - **Type**: boolean
 - **Example**:
-
 ```json
 false
 ```
@@ -788,20 +336,19 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#additional_charge">additional_charge</a>
 - **Example**:
-
 ```json
 [ {
-  "label" : "Label2",
   "amount" : 99.32,
+  "charge_id" : "8805f90f512fb84b3cf1cfcb",
   "charge_type" : "tax",
   "charge_unit" : "$",
-  "charge_id" : "bece706ccf7f8ac529c51589"
+  "label" : "Label 99"
 }, {
-  "label" : "Label2",
   "amount" : 99.32,
+  "charge_id" : "c5ef092c3d81e8ca50e1b00f",
   "charge_type" : "fee",
   "charge_unit" : "$",
-  "charge_id" : "331683808a65dde418ce163a"
+  "label" : "Label 99"
 } ]
 ```
 
@@ -819,9 +366,8 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"245 West 52nd"
+"123 Main Street"
 ```
 
 <a name="address2"></a>
@@ -838,9 +384,8 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"#42"
+"Suite 2A"
 ```
 
 <a name="amount"></a>
@@ -855,9 +400,8 @@ false
 - **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
 - **Type**: double
 - **Example**:
-
 ```json
-43.23
+1.23
 ```
 
 <a name="categories"></a>
@@ -872,9 +416,8 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#category">category</a>
 - **Example**:
-
 ```json
-[ "Lunch" ]
+[ "Breakfast" ]
 ```
 
 <a name="category"></a>
@@ -891,9 +434,8 @@ false
 - **Referenced By**: [ <a href="#item">item</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"Photography"
+"Breakfast"
 ```
 
 <a name="charge_id"></a>
@@ -910,9 +452,8 @@ false
 - **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"b0b28ad3147bf1a6dfd315d5"
+"2f73a0a9a70a5c44c729e6a8"
 ```
 
 <a name="charge_type"></a>
@@ -926,9 +467,8 @@ false
 - **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
 - **Type**: enum
 - **Example**:
-
 ```json
-"fee"
+"tax"
 ```
 
 <a name="charge_unit"></a>
@@ -942,7 +482,6 @@ false
 - **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
 - **Type**: enum
 - **Example**:
-
 ```json
 "$"
 ```
@@ -961,7 +500,6 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
 "New York"
 ```
@@ -980,9 +518,8 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"Jane Doe"
+"Thuyen Gnuyen"
 ```
 
 <a name="country"></a>
@@ -999,9 +536,8 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"MX"
+"US"
 ```
 
 <a name="description"></a>
@@ -1018,7 +554,6 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#region">region</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
 "Something descriptive"
 ```
@@ -1036,9 +571,8 @@ false
 - **Regex Pattern**: "\d{2}-\d{7}"
 - **Type**: string
 - **Example**:
-
 ```json
-"68-8907780"
+"47-0320344"
 ```
 
 <a name="email"></a>
@@ -1056,7 +590,6 @@ false
 - **Regex Pattern**: ".+@.+..{2,20}"
 - **Type**: string
 - **Example**:
-
 ```json
 "jane@acme.org"
 ```
@@ -1073,9 +606,8 @@ false
 - **Parent ID**: diction/string
 - **Type**: string
 - **Example**:
-
 ```json
-"8NF_4X"
+"uQ52Dh"
 ```
 
 <a name="image_ids"></a>
@@ -1089,9 +621,8 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#image_id">image_id</a>
 - **Example**:
-
 ```json
-[ "fe-AvkI", "iPx53C", "LczE " ]
+[ "mJRQGo", "fYqP-", "K YKdG7y", "nSCMqZER", "GSrES+I", "lNyMEGX", "mwiMI4q", "fQLYYt=M", " TxPUy", "6cUJ", " e6Imc1v" ]
 ```
 
 <a name="label"></a>
@@ -1108,9 +639,8 @@ false
 - **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a>, <a href="#additional_charge">additional_charge</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"Label2"
+"Label 99"
 ```
 
 <a name="latitude"></a>
@@ -1125,9 +655,8 @@ false
 - **Parent ID**: diction/double
 - **Type**: double
 - **Example**:
-
 ```json
--30.725887772976336
+-6.322994174736479
 ```
 
 <a name="long_lat"></a>
@@ -1140,9 +669,8 @@ false
 - **Tuple**: [ <a href="#longitude">longitude</a>, <a href="#latitude">latitude</a> ]
 - **Type**: tuple
 - **Example**:
-
 ```json
-[ -172.7676825979092, -71.30952397331195 ]
+[ 1.5525045963483706, 64.68135044787024 ]
 ```
 
 <a name="long_lats"></a>
@@ -1159,9 +687,8 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#long_lat">long-lat</a>
 - **Example**:
-
 ```json
-[ [ -128.74723615607462, 7.816336759413673 ] ]
+[ [ -63.948730694889264, 34.24215266123721 ] ]
 ```
 
 <a name="longitude"></a>
@@ -1176,9 +703,8 @@ false
 - **Parent ID**: diction/double
 - **Type**: double
 - **Example**:
-
 ```json
-176.6790386690053
+36.11790060511396
 ```
 
 <a name="metro"></a>
@@ -1192,7 +718,6 @@ false
 - **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a> ]
 - **Type**: enum
 - **Example**:
-
 ```json
 "NYMetro"
 ```
@@ -1210,9 +735,8 @@ false
 - **Set Of**: <a href="#metro">metro</a>
 - **Type**: set
 - **Example**:
-
 ```json
-[ "NYMetro" ]
+[ "NYMetro", "SFBay" ]
 ```
 
 <a name="moid"></a>
@@ -1228,9 +752,8 @@ false
 - **Parent ID**: diction/string
 - **Type**: string
 - **Example**:
-
 ```json
-"1c71219824ea10d6c2d99eab"
+"8628c9a6d8dbca57dde008e0"
 ```
 
 <a name="phone"></a>
@@ -1247,7 +770,6 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
 "(213) 555-1761"
 ```
@@ -1266,9 +788,8 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"NY"
+"TX"
 ```
 
 <a name="subcategory"></a>
@@ -1285,7 +806,6 @@ false
 - **Referenced By**: [ <a href="#item">item</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
 "Subcat99"
 ```
@@ -1303,7 +823,6 @@ false
 - **Parent ID**: diction/string
 - **Type**: string
 - **Example**:
-
 ```json
 "tag6"
 ```
@@ -1323,9 +842,8 @@ false
 - **Set Of**: <a href="#tag">tag</a>
 - **Type**: set
 - **Example**:
-
 ```json
-[ "tag5", "tag3", "tag99" ]
+[ "tag2", "tag1" ]
 ```
 
 <a name="tax_id"></a>
@@ -1342,9 +860,8 @@ false
 - **Regex Pattern**: "\d{2}-\d{7}"
 - **Type**: string
 - **Example**:
-
 ```json
-"58-7082100"
+"48-6433113"
 ```
 
 <a name="unit_cost"></a>
@@ -1360,7 +877,6 @@ false
 - **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
 - **Type**: double
 - **Example**:
-
 ```json
 99.32
 ```
@@ -1376,9 +892,8 @@ false
 - **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
 - **Type**: enum
 - **Example**:
-
 ```json
-"per_person"
+"per_unit"
 ```
 
 <a name="use_type"></a>
@@ -1392,9 +907,8 @@ false
 - **Referenced By**: [ <a href="#item">item</a> ]
 - **Type**: enum
 - **Example**:
-
 ```json
-"Event"
+"Production"
 ```
 
 <a name="visible_on_listing"></a>
@@ -1408,9 +922,8 @@ false
 - **Referenced By**: [ <a href="#item">item</a> ]
 - **Type**: boolean
 - **Example**:
-
 ```json
-false
+true
 ```
 
 <a name="zip"></a>
@@ -1427,9 +940,8 @@ false
 - **Regex Pattern**: "\d{5}"
 - **Type**: string
 - **Example**:
-
 ```json
-"42396"
+"46155"
 ```
 
 <a name="geo_coordinates"></a>
@@ -1445,9 +957,8 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#geo_polygon">geo/polygon</a>
 - **Example**:
-
 ```json
-[ [ [ [ -44.62005740184722, 61.45526903496838 ] ] ] ]
+[ [ [ [ 149.8756878637384, 11.78129448579135 ] ], [ [ 29.322264692573583, 43.47123827426992 ] ] ] ]
 ```
 
 <a name="geo_polygon"></a>
@@ -1462,9 +973,8 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#long_lats">long-lats</a>
 - **Example**:
-
 ```json
-[ [ [ 3.782000562258986, -82.49116948238797 ] ], [ [ -57.55165858228064, 14.456935135746335 ] ] ]
+[ [ [ -81.37109367403603, 2.6452017794666034 ] ], [ [ -108.61033441132312, 14.763337739099597 ] ] ]
 ```
 
 <a name="geo_type"></a>
@@ -1478,7 +988,6 @@ false
 - **Referenced By**: [ <a href="#area">area</a>, <a href="#service_area">service_area</a> ]
 - **Type**: enum
 - **Example**:
-
 ```json
 "Multipolygon"
 ```
@@ -1496,32 +1005,37 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#item_vendor">item/vendor</a>
 - **Example**:
-
 ```json
 [ {
-  "vendor" : "0cba9435cb488b8c356bf553",
-  "region" : "4f2e82a532a5efc9a0dde73b",
-  "unit_cost" : 32.32,
-  "unit_cost_basis" : "per_unit",
   "additional_charges" : [ {
-    "label" : "Label 99",
-    "amount" : 1.23,
+    "amount" : 43.23,
+    "charge_id" : "c5075748f9a7644d67e4c8b2",
     "charge_type" : "tax",
     "charge_unit" : "$",
-    "charge_id" : "4cfe85d5a1e3fe57bd95151a"
-  } ]
-}, {
-  "vendor" : "ef03e19115f9b6b6118001c0",
-  "region" : "8f225afe9eec5b1086117de3",
-  "unit_cost" : 1.23,
-  "unit_cost_basis" : "per_person",
-  "additional_charges" : [ {
-    "label" : "Label1",
-    "amount" : 1.23,
+    "label" : "Label1"
+  }, {
+    "amount" : 43.23,
+    "charge_id" : "d9f4c9b901183c27e531e9aa",
     "charge_type" : "fee",
     "charge_unit" : "%",
-    "charge_id" : "d57817ee734158c3ba74faf5"
-  } ]
+    "label" : "Label2"
+  } ],
+  "region" : "596d64b4c02e24ea007513b0",
+  "unit_cost" : 1.23,
+  "unit_cost_basis" : "per_person",
+  "vendor" : "9510d2c9574a89327e62bd59"
+}, {
+  "additional_charges" : [ {
+    "amount" : 1.23,
+    "charge_id" : "266379ce1176ae32093f5202",
+    "charge_type" : "tax",
+    "charge_unit" : "$",
+    "label" : "Label2"
+  } ],
+  "region" : "d44cb50451bdb0a4859b7ee9",
+  "unit_cost" : 99.32,
+  "unit_cost_basis" : "per_person",
+  "vendor" : "1eb0b542ce7e7046671a3a7a"
 } ]
 ```
 
@@ -1540,9 +1054,8 @@ false
 - **Referenced By**: [ <a href="#item_vendor">item/vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"3e433c02bebad4ee76dc00d5"
+"4a08335e483604cec757c505"
 ```
 
 <a name="ref_regions"></a>
@@ -1558,9 +1071,8 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#ref_region">ref/region</a>
 - **Example**:
-
 ```json
-[ "78185123e81f6bde9c6ac9ca", "a4cfd4358c6ec6890457c7b2", "b54066ff8d2362666d2b2b68" ]
+[ "02a2a8fb0e5198867e230ffa", "c9a3bfc6c10194a3eb3661dd" ]
 ```
 
 <a name="ref_vendor"></a>
@@ -1578,9 +1090,8 @@ false
 - **Referenced By**: [ <a href="#item_vendor">item/vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"20375e0dfbda040842b17fb3"
+"afab028ffabfa16295669cb8"
 ```
 
 <a name="ref_vendors"></a>
@@ -1597,9 +1108,8 @@ false
 - **Type**: vector
 - **Vector Of**: <a href="#ref_vendor">ref/vendor</a>
 - **Example**:
-
 ```json
-[ "ade5507bc3312009effbe032", "b1d72ded98fe230fd5496bfb", "75143d313b74e4e878923bc5" ]
+[ "dd053ec5003d23092a942da8", "c25106ed9d8dd2824349e4e0", "b2215ccb4de3a7f97f21e48e" ]
 ```
 
 <a name="vendor_name"></a>
@@ -1616,8 +1126,7 @@ false
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Type**: string
 - **Example**:
-
 ```json
-"Bars and Bells"
+"Frida's Good Eats"
 ```
 
