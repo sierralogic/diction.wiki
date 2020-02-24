@@ -1,5 +1,5 @@
 # Cylophones
-*generated: Mon Feb 24 15:46:05 PST 2020*
+*generated: Mon Feb 24 15:51:58 PST 2020*
 
 ## Document Index
 
@@ -73,11 +73,11 @@
 - **ID**: <a href="#additional_charge">additional_charge</a>
 - **Required (Unqualified)**: [ <a href="#label">label</a>, <a href="#amount">amount</a>, <a href="#charge_type">charge_type</a>, <a href="#charge_unit">charge_unit</a>, <a href="#charge_id">charge_id</a> ]
 - **Type**: document
-- **Example** (required and optional field(s)):
+- **Example**: (required and optional field(s))
 ```json
 {
-  "amount" : 43.23,
-  "charge_id" : "7c8bf8f1744738debdf563fd",
+  "amount" : 99.32,
+  "charge_id" : "01cab4f6cb832bc999937d4e",
   "charge_type" : "fee",
   "charge_unit" : "$",
   "label" : "Label1"
@@ -94,10 +94,10 @@
 - **Referenced By**: [ <a href="#region">region</a> ]
 - **Required (Unqualified)**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
 - **Type**: document
-- **Example** (required and optional field(s)):
+- **Example**: (required and optional field(s))
 ```json
 {
-  "coordinates" : [ [ [ [ 144.3307549173278, 45.571597471206104 ] ] ] ],
+  "coordinates" : [ [ [ [ 156.419868920127, 66.72679675364486 ] ] ] ],
   "type" : "Multipolygon"
 }
 ```
@@ -109,67 +109,80 @@
 - **Meta**: 
   - **Description**: "Inventory item"
 - **ID**: <a href="#item">item</a>
-- **Optional (Unqualified)**: [ <a href="#image_ids">image_ids</a>, <a href="#additional_charges">additional_charges</a>, <a href="#metro">metro</a>, <a href="#use_type">use_type</a>, <a href="#tags">tags</a>, <a href="#ref_regions">ref/regions</a>, <a href="#item_vendors">item/vendors</a> ]
+- **Optional (Unqualified)**: [ <a href="#categories">categories</a>, <a href="#image_ids">image_ids</a>, <a href="#additional_charges">additional_charges</a>, <a href="#metro">metro</a>, <a href="#use_type">use_type</a>, <a href="#tags">tags</a>, <a href="#ref_regions">ref/regions</a>, <a href="#item_vendors">item/vendors</a> ]
 - **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#category">category</a>, <a href="#subcategory">subcategory</a>, <a href="#active">active</a>, <a href="#visible_on_listing">visible_on_listing</a>, <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a> ]
 - **Type**: document
-- **Example** (required and optional field(s)):
+- **Example**: (required and optional field(s))
 ```json
 {
-  "_id" : "33c28bee6650936275ada944",
+  "_id" : "83822a6363a9591fbe0e3dbf",
   "active" : false,
   "additional_charges" : [ {
-    "amount" : 1.23,
-    "charge_id" : "4d3e09f0a1eedd49484b2541",
-    "charge_type" : "fee",
-    "charge_unit" : "$",
+    "amount" : 43.23,
+    "charge_id" : "7256ac46b0cd9e8282f7a0c6",
+    "charge_type" : "tax",
+    "charge_unit" : "%",
     "label" : "Label2"
+  }, {
+    "amount" : 99.32,
+    "charge_id" : "14674021534131762a043810",
+    "charge_type" : "fee",
+    "charge_unit" : "%",
+    "label" : "Label 99"
+  }, {
+    "amount" : 1.23,
+    "charge_id" : "7f292b6d5ce52ba33902a7ea",
+    "charge_type" : "tax",
+    "charge_unit" : "$",
+    "label" : "Label1"
   } ],
-  "category" : "Lunch",
-  "image_ids" : [ "yCqqL", "r8LyB", "vY8iXv", "YKm-o=6S", "DSdXx", "SOceXQt", "Hxqe" ],
+  "categories" : [ "Lunch", "Breakfast", "Lunch" ],
+  "category" : "Dinner",
+  "image_ids" : [ "g_RaF", "EfyjSEkI", "L5qM", "KAjnZ", "MviFv", "AmtO+", "R cB-do", "zRTM", "A4tz1V1I", "wbRQ", "-ujY", "TVoyfHz", "P-lEY5_" ],
   "label" : "Label 99",
-  "metro" : "NYMetro",
-  "regions" : [ "9256350f295d6cd02e77c7af", "cdbf847b7d89c114d219971b", "900ab7c147d5ee5c446e7ac1" ],
-  "subcategory" : "Subcat1",
-  "tags" : [ "tag3", "tag99" ],
-  "unit_cost" : 1.23,
-  "unit_cost_basis" : "per_unit",
+  "metro" : "LAMetro",
+  "regions" : [ "af416a26ffc97095ae0ac2ee" ],
+  "subcategory" : "Subcat2",
+  "tags" : [ "tag2", "tag4" ],
+  "unit_cost" : 32.32,
+  "unit_cost_basis" : "per_person",
   "use_type" : "Event",
   "vendors" : [ {
     "additional_charges" : [ {
+      "amount" : 1.23,
+      "charge_id" : "c2ac7909d37f70af307b23de",
+      "charge_type" : "tax",
+      "charge_unit" : "$",
+      "label" : "Label 99"
+    }, {
       "amount" : 99.32,
-      "charge_id" : "1bc3b29c9f601b802195145e",
+      "charge_id" : "486148e21d274f704e635196",
       "charge_type" : "fee",
       "charge_unit" : "$",
-      "label" : "Label1"
-    }, {
-      "amount" : 43.23,
-      "charge_id" : "7a00673aa4ce5bfde80d76e9",
-      "charge_type" : "tax",
-      "charge_unit" : "$",
-      "label" : "Label2"
-    }, {
-      "amount" : 43.23,
-      "charge_id" : "0da26acc4d8e8b37be3a27c7",
-      "charge_type" : "tax",
-      "charge_unit" : "%",
-      "label" : "Label1"
+      "label" : "Label 99"
     } ],
-    "region" : "d198f145b9c14a6718523f3a",
-    "unit_cost" : 1.23,
+    "region" : "454320b58a481dac08179b3e",
+    "unit_cost" : 32.32,
     "unit_cost_basis" : "per_person",
-    "vendor" : "92f7bd808b89711de8997dc5"
+    "vendor" : "45a642e61ef1f0e5d4e38c92"
   }, {
     "additional_charges" : [ {
-      "amount" : 99.32,
-      "charge_id" : "5670b96484fc778224e4a2a3",
-      "charge_type" : "tax",
+      "amount" : 43.23,
+      "charge_id" : "7a8bb275cada2d003cca78e1",
+      "charge_type" : "fee",
       "charge_unit" : "%",
       "label" : "Label2"
+    }, {
+      "amount" : 43.23,
+      "charge_id" : "2aa788117b0848bbbefe9a03",
+      "charge_type" : "fee",
+      "charge_unit" : "%",
+      "label" : "Label1"
     } ],
-    "region" : "38be74990098575c1cb98bba",
-    "unit_cost" : 32.32,
-    "unit_cost_basis" : "per_unit",
-    "vendor" : "fad367911a2fe3d3070d15a2"
+    "region" : "a2bc1aa028a494784d818f13",
+    "unit_cost" : 1.23,
+    "unit_cost_basis" : "per_person",
+    "vendor" : "2f67a5b5025f2eaa780a90b4"
   } ],
   "visible_on_listing" : false
 }
@@ -185,18 +198,18 @@
 - **Optional (Unqualified)**: [ <a href="#tags">tags</a> ]
 - **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#active">active</a>, <a href="#area">area</a>, <a href="#metro">metro</a>, <a href="#description">description</a> ]
 - **Type**: document
-- **Example** (required and optional field(s)):
+- **Example**: (required and optional field(s))
 ```json
 {
-  "_id" : "dce12048a2c591c4129e71f5",
+  "_id" : "9502c6ee8dcbb6398747454a",
   "active" : false,
   "area" : {
-    "coordinates" : [ [ [ [ -109.45557488540423, -17.4253437467694 ] ], [ [ 21.561823056028146, 64.55590013740502 ] ] ] ],
+    "coordinates" : [ [ [ [ -36.86707875471174, -24.271183768636334 ] ], [ [ 11.769876874825627, 69.52675212307241 ] ], [ [ -99.55487586163758, -81.88310180304629 ] ] ] ],
     "type" : "Multipolygon"
   },
-  "description" : "Something descriptive",
-  "label" : "Label 99",
-  "metro" : "NYMetro",
+  "description" : "Another description",
+  "label" : "Label1",
+  "metro" : "LAMetro",
   "tags" : [ "tag2" ]
 }
 ```
@@ -211,10 +224,10 @@
 - **Referenced By**: [ <a href="#vendor">vendor</a> ]
 - **Required (Unqualified)**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
 - **Type**: document
-- **Example** (required and optional field(s)):
+- **Example**: (required and optional field(s))
 ```json
 {
-  "coordinates" : [ [ [ [ 166.7886135713921, 47.934318950466235 ] ], [ [ 84.50090098612299, 51.095421110176204 ] ] ] ],
+  "coordinates" : [ [ [ [ 38.219100914484784, 15.42099457931235 ] ], [ [ -46.41128473416964, -25.395030069007518 ] ] ] ],
   "type" : "Multipolygon"
 }
 ```
@@ -229,28 +242,28 @@
 - **Optional (Unqualified)**: [ <a href="#address2">address2</a>, <a href="#service_area">service_area</a>, <a href="#country">country</a>, <a href="#metros">metros</a>, <a href="#tax_id">tax_id</a> ]
 - **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#vendor_name">vendor/name</a>, <a href="#active">active</a>, <a href="#description">description</a>, <a href="#contact">contact</a>, <a href="#address">address</a>, <a href="#city">city</a>, <a href="#state">state</a>, <a href="#zip">zip</a>, <a href="#email">email</a>, <a href="#phone">phone</a> ]
 - **Type**: document
-- **Example** (required and optional field(s)):
+- **Example**: (required and optional field(s))
 ```json
 {
-  "_id" : "de6daffff29570709ac9c2f3",
+  "_id" : "abd888fbdc7780b43cbd5ada",
   "active" : false,
   "address" : "245 West 52nd",
   "address2" : "Unit 101",
   "city" : "San Francisco",
   "contact" : "Jane Doe",
-  "country" : "US",
-  "description" : "Something descriptive",
-  "email" : "mulan@cater.io",
-  "metros" : [ "NYMetro", "SFBay" ],
+  "country" : "MX",
+  "description" : "This is descriptive",
+  "email" : "jane@acme.org",
+  "metros" : [ "LAMetro" ],
   "name" : "Acme Hospitality",
   "phone" : "(555) 555-1212",
   "service_area" : {
-    "coordinates" : [ [ [ [ 89.93239174930437, -83.82815949484814 ] ], [ [ -64.23968522017107, 66.97201251537149 ] ], [ [ -116.83956041153115, -87.84953209921369 ] ] ] ],
+    "coordinates" : [ [ [ [ 6.97510445016664, 35.88294800494087 ] ] ] ],
     "type" : "Multipolygon"
   },
   "state" : "TX",
-  "tax_id" : "99-5702387",
-  "zip" : "35125"
+  "tax_id" : "81-5836038",
+  "zip" : "49372"
 }
 ```
 
@@ -265,26 +278,26 @@
 - **Optional (Unqualified)**: [ <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a>, <a href="#additional_charges">additional_charges</a> ]
 - **Required (Unqualified)**: [ <a href="#ref_vendor">ref/vendor</a>, <a href="#ref_region">ref/region</a> ]
 - **Type**: document
-- **Example** (required and optional field(s)):
+- **Example**: (required and optional field(s))
 ```json
 {
   "additional_charges" : [ {
-    "amount" : 1.23,
-    "charge_id" : "876043db4428b5cbc2cc0baa",
+    "amount" : 43.23,
+    "charge_id" : "42544c43efdcc0ef69366376",
     "charge_type" : "tax",
     "charge_unit" : "$",
-    "label" : "Label2"
+    "label" : "Label1"
   }, {
     "amount" : 99.32,
-    "charge_id" : "54b1e5332fbd991d13bc14fa",
-    "charge_type" : "tax",
-    "charge_unit" : "%",
-    "label" : "Label1"
+    "charge_id" : "f4df12f48f690346abb1cc8d",
+    "charge_type" : "fee",
+    "charge_unit" : "$",
+    "label" : "Label2"
   } ],
-  "region" : "90c438b306cf105d73abb651",
-  "unit_cost" : 99.32,
+  "region" : "d54f736e513a79ba26aaf0ce",
+  "unit_cost" : 1.23,
   "unit_cost_basis" : "per_unit",
-  "vendor" : "2b508fa75347ae5cc12503c6"
+  "vendor" : "c0e04ddc0b68f0f0cd80d406"
 }
 ```
 
@@ -305,7 +318,7 @@
 - **Type**: string
 - **Example**:
 ```json
-"1561576a29c7783049da12b8"
+"c0aa2deb4252042e26293234"
 ```
 
 <a name="active"></a>
@@ -339,15 +352,9 @@ false
 ```json
 [ {
   "amount" : 99.32,
-  "charge_id" : "8805f90f512fb84b3cf1cfcb",
+  "charge_id" : "d9c60df58d91f6e8c8cc03a9",
   "charge_type" : "tax",
-  "charge_unit" : "$",
-  "label" : "Label 99"
-}, {
-  "amount" : 99.32,
-  "charge_id" : "c5ef092c3d81e8ca50e1b00f",
-  "charge_type" : "fee",
-  "charge_unit" : "$",
+  "charge_unit" : "%",
   "label" : "Label 99"
 } ]
 ```
@@ -367,7 +374,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"123 Main Street"
+"245 West 52nd"
 ```
 
 <a name="address2"></a>
@@ -401,7 +408,7 @@ false
 - **Type**: double
 - **Example**:
 ```json
-1.23
+43.23
 ```
 
 <a name="categories"></a>
@@ -413,11 +420,12 @@ false
   - **Sensible Min**: 1
   - **Sensible Max**: 3
 - **ID**: <a href="#categories">categories</a>
+- **Referenced By**: [ <a href="#item">item</a> ]
 - **Type**: vector
 - **Vector Of**: <a href="#category">category</a>
 - **Example**:
 ```json
-[ "Breakfast" ]
+[ "Photography" ]
 ```
 
 <a name="category"></a>
@@ -435,7 +443,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"Breakfast"
+"Lunch"
 ```
 
 <a name="charge_id"></a>
@@ -453,7 +461,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"2f73a0a9a70a5c44c729e6a8"
+"7e2404a3f99ccd981ae1502a"
 ```
 
 <a name="charge_type"></a>
@@ -468,7 +476,7 @@ false
 - **Type**: enum
 - **Example**:
 ```json
-"tax"
+"fee"
 ```
 
 <a name="charge_unit"></a>
@@ -501,7 +509,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"New York"
+"San Francisco"
 ```
 
 <a name="contact"></a>
@@ -555,7 +563,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"Something descriptive"
+"This is descriptive"
 ```
 
 <a name="ein"></a>
@@ -572,7 +580,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"47-0320344"
+"94-0901021"
 ```
 
 <a name="email"></a>
@@ -607,7 +615,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"uQ52Dh"
+"qm6eOd"
 ```
 
 <a name="image_ids"></a>
@@ -622,7 +630,7 @@ false
 - **Vector Of**: <a href="#image_id">image_id</a>
 - **Example**:
 ```json
-[ "mJRQGo", "fYqP-", "K YKdG7y", "nSCMqZER", "GSrES+I", "lNyMEGX", "mwiMI4q", "fQLYYt=M", " TxPUy", "6cUJ", " e6Imc1v" ]
+[ "Hbih", " 4o8dmu", "8UYAI" ]
 ```
 
 <a name="label"></a>
@@ -656,7 +664,7 @@ false
 - **Type**: double
 - **Example**:
 ```json
--6.322994174736479
+62.37568774003813
 ```
 
 <a name="long_lat"></a>
@@ -670,7 +678,7 @@ false
 - **Type**: tuple
 - **Example**:
 ```json
-[ 1.5525045963483706, 64.68135044787024 ]
+[ -71.2101154069711, 87.39569963119123 ]
 ```
 
 <a name="long_lats"></a>
@@ -688,7 +696,7 @@ false
 - **Vector Of**: <a href="#long_lat">long-lat</a>
 - **Example**:
 ```json
-[ [ -63.948730694889264, 34.24215266123721 ] ]
+[ [ -27.770607559807445, 24.58490503521419 ] ]
 ```
 
 <a name="longitude"></a>
@@ -704,7 +712,7 @@ false
 - **Type**: double
 - **Example**:
 ```json
-36.11790060511396
+148.21559631885435
 ```
 
 <a name="metro"></a>
@@ -719,7 +727,7 @@ false
 - **Type**: enum
 - **Example**:
 ```json
-"NYMetro"
+"SFBay"
 ```
 
 <a name="metros"></a>
@@ -736,7 +744,7 @@ false
 - **Type**: set
 - **Example**:
 ```json
-[ "NYMetro", "SFBay" ]
+[ "LAMetro" ]
 ```
 
 <a name="moid"></a>
@@ -753,7 +761,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"8628c9a6d8dbca57dde008e0"
+"5fb098475900737f2fe71e43"
 ```
 
 <a name="phone"></a>
@@ -771,7 +779,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"(213) 555-1761"
+"(555) 555-1212"
 ```
 
 <a name="state"></a>
@@ -789,7 +797,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"TX"
+"CA"
 ```
 
 <a name="subcategory"></a>
@@ -807,7 +815,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"Subcat99"
+"Subcat2"
 ```
 
 <a name="tag"></a>
@@ -824,7 +832,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"tag6"
+"tag5"
 ```
 
 <a name="tags"></a>
@@ -843,7 +851,7 @@ false
 - **Type**: set
 - **Example**:
 ```json
-[ "tag2", "tag1" ]
+[ "tag99" ]
 ```
 
 <a name="tax_id"></a>
@@ -861,7 +869,7 @@ false
 - **Type**: string
 - **Example**:
 ```json
-"48-6433113"
+"62-8098220"
 ```
 
 <a name="unit_cost"></a>
@@ -878,7 +886,7 @@ false
 - **Type**: double
 - **Example**:
 ```json
-99.32
+32.32
 ```
 
 <a name="unit_cost_basis"></a>
@@ -908,7 +916,7 @@ false
 - **Type**: enum
 - **Example**:
 ```json
-"Production"
+"Event"
 ```
 
 <a name="visible_on_listing"></a>
@@ -923,7 +931,7 @@ false
 - **Type**: boolean
 - **Example**:
 ```json
-true
+false
 ```
 
 <a name="zip"></a>
@@ -941,7 +949,7 @@ true
 - **Type**: string
 - **Example**:
 ```json
-"46155"
+"82225"
 ```
 
 <a name="geo_coordinates"></a>
@@ -958,7 +966,7 @@ true
 - **Vector Of**: <a href="#geo_polygon">geo/polygon</a>
 - **Example**:
 ```json
-[ [ [ [ 149.8756878637384, 11.78129448579135 ] ], [ [ 29.322264692573583, 43.47123827426992 ] ] ] ]
+[ [ [ [ 30.977617098936093, 83.24500301997321 ] ], [ [ -93.09406458941382, 14.052021829478491 ] ], [ [ -8.187376576671511, -87.33542317911252 ] ] ] ]
 ```
 
 <a name="geo_polygon"></a>
@@ -974,7 +982,7 @@ true
 - **Vector Of**: <a href="#long_lats">long-lats</a>
 - **Example**:
 ```json
-[ [ [ -81.37109367403603, 2.6452017794666034 ] ], [ [ -108.61033441132312, 14.763337739099597 ] ] ]
+[ [ [ 92.9484460700553, 46.03952618349089 ] ], [ [ -52.92224213371662, -43.02093500601627 ] ] ]
 ```
 
 <a name="geo_type"></a>
@@ -1008,34 +1016,22 @@ true
 ```json
 [ {
   "additional_charges" : [ {
-    "amount" : 43.23,
-    "charge_id" : "c5075748f9a7644d67e4c8b2",
-    "charge_type" : "tax",
-    "charge_unit" : "$",
-    "label" : "Label1"
-  }, {
-    "amount" : 43.23,
-    "charge_id" : "d9f4c9b901183c27e531e9aa",
-    "charge_type" : "fee",
-    "charge_unit" : "%",
-    "label" : "Label2"
-  } ],
-  "region" : "596d64b4c02e24ea007513b0",
-  "unit_cost" : 1.23,
-  "unit_cost_basis" : "per_person",
-  "vendor" : "9510d2c9574a89327e62bd59"
-}, {
-  "additional_charges" : [ {
     "amount" : 1.23,
-    "charge_id" : "266379ce1176ae32093f5202",
+    "charge_id" : "3e43e786d649915f9f15d830",
+    "charge_type" : "tax",
+    "charge_unit" : "$",
+    "label" : "Label2"
+  }, {
+    "amount" : 99.32,
+    "charge_id" : "9153d4192a83b2a3733cdef9",
     "charge_type" : "tax",
     "charge_unit" : "$",
     "label" : "Label2"
   } ],
-  "region" : "d44cb50451bdb0a4859b7ee9",
-  "unit_cost" : 99.32,
+  "region" : "538faaff7d817a5a549b14bc",
+  "unit_cost" : 32.32,
   "unit_cost_basis" : "per_person",
-  "vendor" : "1eb0b542ce7e7046671a3a7a"
+  "vendor" : "918313d2e1f2ef3bb8087535"
 } ]
 ```
 
@@ -1055,7 +1051,7 @@ true
 - **Type**: string
 - **Example**:
 ```json
-"4a08335e483604cec757c505"
+"84f94e0c09795e420edb98d5"
 ```
 
 <a name="ref_regions"></a>
@@ -1072,7 +1068,7 @@ true
 - **Vector Of**: <a href="#ref_region">ref/region</a>
 - **Example**:
 ```json
-[ "02a2a8fb0e5198867e230ffa", "c9a3bfc6c10194a3eb3661dd" ]
+[ "8d512d0b81915a4997382f37" ]
 ```
 
 <a name="ref_vendor"></a>
@@ -1091,7 +1087,7 @@ true
 - **Type**: string
 - **Example**:
 ```json
-"afab028ffabfa16295669cb8"
+"a2f0032e117666b61ff43f11"
 ```
 
 <a name="ref_vendors"></a>
@@ -1109,7 +1105,7 @@ true
 - **Vector Of**: <a href="#ref_vendor">ref/vendor</a>
 - **Example**:
 ```json
-[ "dd053ec5003d23092a942da8", "c25106ed9d8dd2824349e4e0", "b2215ccb4de3a7f97f21e48e" ]
+[ "5c4de73f29a99c4708de106d" ]
 ```
 
 <a name="vendor_name"></a>
@@ -1127,6 +1123,6 @@ true
 - **Type**: string
 - **Example**:
 ```json
-"Frida's Good Eats"
+"Acme Hospitality"
 ```
 
