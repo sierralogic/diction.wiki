@@ -1,4 +1,4 @@
-# Demo Diction Data Dictionary
+# Demo Data Dictionary
 *generated: Fri Mar 27 08:57:39 PDT 2020*
 
 ## Document Index
