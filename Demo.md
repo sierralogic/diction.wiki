@@ -1,65 +1,63 @@
-# Cylophones
-*generated: Mon Feb 24 15:51:58 PST 2020*
+# Demo Diction Data Dictionary
+*generated: Fri Mar 27 08:57:39 PDT 2020*
 
 ## Document Index
 
 - <a href="#additional_charge">additional_charge</a>
-- <a href="#area">area</a>
-- <a href="#item">item</a>
-- <a href="#region">region</a>
-- <a href="#service_area">service_area</a>
-- <a href="#vendor">vendor</a>
-- <a href="#item_vendor">item/vendor</a> (Vendor (internal to Item))
+- <a href="#customer">customer</a> (Customer)
+- <a href="#line_item">line_item</a>
+- <a href="#manufacturer">manufacturer</a>
+- <a href="#order">order</a>
+- <a href="#person">person</a>
+- <a href="#product">product</a>
 
 ## Field Index
 
-- <a href="#_id">_id</a>
 - <a href="#active">active</a>
-- <a href="#additional_charges">additional_charges</a>
 - <a href="#address">address</a>
 - <a href="#address2">address2</a>
 - <a href="#amount">amount</a>
-- <a href="#categories">categories</a>
-- <a href="#category">category</a>
-- <a href="#charge_id">charge_id</a>
-- <a href="#charge_type">charge_type</a>
-- <a href="#charge_unit">charge_unit</a>
+- <a href="#cell_phone">cell_phone</a>
+- <a href="#charge">charge</a> (Charge)
+- <a href="#charges">charges</a> (Charges)
 - <a href="#city">city</a>
-- <a href="#contact">contact</a>
+- <a href="#contact_email">contact_email</a>
+- <a href="#count">count</a>
 - <a href="#country">country</a>
-- <a href="#description">description</a>
-- <a href="#ein">ein</a>
+- <a href="#customer_id">customer_id</a> (Customer ID)
+- <a href="#delivery_fee">delivery_fee</a> (Delivery Fee)
 - <a href="#email">email</a>
-- <a href="#image_id">image_id</a>
-- <a href="#image_ids">image_ids</a>
+- <a href="#fee">fee</a>
+- <a href="#fees">fees</a> (Fees)
+- <a href="#first_name">first_name</a>
+- <a href="#home_phone">home_phone</a>
+- <a href="#id">id</a>
+- <a href="#ids">ids</a>
 - <a href="#label">label</a>
+- <a href="#last_name">last_name</a>
 - <a href="#latitude">latitude</a>
-- <a href="#long_lat">long-lat</a>
-- <a href="#long_lats">long-lats</a>
+- <a href="#line_items">line_items</a>
+- <a href="#long_lat">long_lat</a>
+- <a href="#long_lats">long_lats</a>
 - <a href="#longitude">longitude</a>
-- <a href="#metro">metro</a>
-- <a href="#metros">metros</a>
-- <a href="#moid">moid</a>
+- <a href="#manufacturer_id">manufacturer_id</a>
+- <a href="#name">name</a>
+- <a href="#notes">notes</a>
+- <a href="#notification_email">notification_email</a>
 - <a href="#phone">phone</a>
-- <a href="#state">state</a>
-- <a href="#subcategory">subcategory</a>
+- <a href="#postal_code">postal_code</a>
+- <a href="#product_id">product_id</a>
+- <a href="#province">province</a>
+- <a href="#sales_tax">sales_tax</a> (Sales Tax)
+- <a href="#sku">sku</a> (SKU)
+- <a href="#subtotal">subtotal</a>
 - <a href="#tag">tag</a>
 - <a href="#tags">tags</a>
-- <a href="#tax_id">tax_id</a>
+- <a href="#tax">tax</a>
+- <a href="#taxes">taxes</a> (Taxes)
+- <a href="#total">total</a>
 - <a href="#unit_cost">unit_cost</a>
-- <a href="#unit_cost_basis">unit_cost_basis</a>
-- <a href="#use_type">use_type</a>
-- <a href="#visible_on_listing">visible_on_listing</a>
-- <a href="#zip">zip</a>
-- <a href="#geo_coordinates">geo/coordinates</a>
-- <a href="#geo_polygon">geo/polygon</a>
-- <a href="#geo_type">geo/type</a>
-- <a href="#item_vendors">item/vendors</a>
-- <a href="#ref_region">ref/region</a>
-- <a href="#ref_regions">ref/regions</a>
-- <a href="#ref_vendor">ref/vendor</a>
-- <a href="#ref_vendors">ref/vendors</a>
-- <a href="#vendor_name">vendor/name</a>
+- <a href="#work_phone">work_phone</a>
 
 
 ## Documents
@@ -68,258 +66,175 @@
 
 ### Additional Charge
 
-- **Meta**: 
-  - **Description**: "Additional charge"
 - **ID**: <a href="#additional_charge">additional_charge</a>
-- **Required (Unqualified)**: [ <a href="#label">label</a>, <a href="#amount">amount</a>, <a href="#charge_type">charge_type</a>, <a href="#charge_unit">charge_unit</a>, <a href="#charge_id">charge_id</a> ]
-- **Type**: document
+- **Optional (Unqualified)**: [ ]
+- **Required (Unqualified)**: [ ]
+- **Type**: :document
 - **Example**: (required and optional field(s))
 ```json
-{
-  "amount" : 99.32,
-  "charge_id" : "01cab4f6cb832bc999937d4e",
-  "charge_type" : "fee",
-  "charge_unit" : "$",
-  "label" : "Label1"
-}
+{ }
 ```
 
-<a name="area"></a>
+<a name="customer"></a>
 
-### Area
+### Customer
 
 - **Meta**: 
-  - **Description**: "Geo JSON area"
-- **ID**: <a href="#area">area</a>
-- **Referenced By**: [ <a href="#region">region</a> ]
-- **Required (Unqualified)**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
-- **Type**: document
+  - **Description**: "Customer"
+  - **Label**: "Customer"
+- **ID**: <a href="#customer">customer</a>
+- **Optional (Unqualified)**: [ <a href="#active">active</a>, <a href="#address2">address2</a>, <a href="#email">email</a>, <a href="#cell_phone">cell_phone</a>, <a href="#work_phone">work_phone</a>, <a href="#home_phone">home_phone</a> ]
+- **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#label">label</a>, <a href="#first_name">first_name</a>, <a href="#last_name">last_name</a>, <a href="#address">address</a>, <a href="#province">province</a>, <a href="#city">city</a>, <a href="#country">country</a>, <a href="#province">province</a> ]
+- **Type**: :document
 - **Example**: (required and optional field(s))
 ```json
 {
-  "coordinates" : [ [ [ [ 156.419868920127, 66.72679675364486 ] ] ] ],
-  "type" : "Multipolygon"
-}
-```
-
-<a name="item"></a>
-
-### Item
-
-- **Meta**: 
-  - **Description**: "Inventory item"
-- **ID**: <a href="#item">item</a>
-- **Optional (Unqualified)**: [ <a href="#categories">categories</a>, <a href="#image_ids">image_ids</a>, <a href="#additional_charges">additional_charges</a>, <a href="#metro">metro</a>, <a href="#use_type">use_type</a>, <a href="#tags">tags</a>, <a href="#ref_regions">ref/regions</a>, <a href="#item_vendors">item/vendors</a> ]
-- **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#category">category</a>, <a href="#subcategory">subcategory</a>, <a href="#active">active</a>, <a href="#visible_on_listing">visible_on_listing</a>, <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a> ]
-- **Type**: document
-- **Example**: (required and optional field(s))
-```json
-{
-  "_id" : "83822a6363a9591fbe0e3dbf",
   "active" : false,
-  "additional_charges" : [ {
-    "amount" : 43.23,
-    "charge_id" : "7256ac46b0cd9e8282f7a0c6",
-    "charge_type" : "tax",
-    "charge_unit" : "%",
-    "label" : "Label2"
-  }, {
-    "amount" : 99.32,
-    "charge_id" : "14674021534131762a043810",
-    "charge_type" : "fee",
-    "charge_unit" : "%",
-    "label" : "Label 99"
-  }, {
-    "amount" : 1.23,
-    "charge_id" : "7f292b6d5ce52ba33902a7ea",
-    "charge_type" : "tax",
-    "charge_unit" : "$",
-    "label" : "Label1"
-  } ],
-  "categories" : [ "Lunch", "Breakfast", "Lunch" ],
-  "category" : "Dinner",
-  "image_ids" : [ "g_RaF", "EfyjSEkI", "L5qM", "KAjnZ", "MviFv", "AmtO+", "R cB-do", "zRTM", "A4tz1V1I", "wbRQ", "-ujY", "TVoyfHz", "P-lEY5_" ],
-  "label" : "Label 99",
-  "metro" : "LAMetro",
-  "regions" : [ "af416a26ffc97095ae0ac2ee" ],
-  "subcategory" : "Subcat2",
-  "tags" : [ "tag2", "tag4" ],
-  "unit_cost" : 32.32,
-  "unit_cost_basis" : "per_person",
-  "use_type" : "Event",
-  "vendors" : [ {
-    "additional_charges" : [ {
-      "amount" : 1.23,
-      "charge_id" : "c2ac7909d37f70af307b23de",
-      "charge_type" : "tax",
-      "charge_unit" : "$",
-      "label" : "Label 99"
-    }, {
-      "amount" : 99.32,
-      "charge_id" : "486148e21d274f704e635196",
-      "charge_type" : "fee",
-      "charge_unit" : "$",
-      "label" : "Label 99"
-    } ],
-    "region" : "454320b58a481dac08179b3e",
-    "unit_cost" : 32.32,
-    "unit_cost_basis" : "per_person",
-    "vendor" : "45a642e61ef1f0e5d4e38c92"
-  }, {
-    "additional_charges" : [ {
-      "amount" : 43.23,
-      "charge_id" : "7a8bb275cada2d003cca78e1",
-      "charge_type" : "fee",
-      "charge_unit" : "%",
-      "label" : "Label2"
-    }, {
-      "amount" : 43.23,
-      "charge_id" : "2aa788117b0848bbbefe9a03",
-      "charge_type" : "fee",
-      "charge_unit" : "%",
-      "label" : "Label1"
-    } ],
-    "region" : "a2bc1aa028a494784d818f13",
-    "unit_cost" : 1.23,
-    "unit_cost_basis" : "per_person",
-    "vendor" : "2f67a5b5025f2eaa780a90b4"
-  } ],
-  "visible_on_listing" : false
-}
-```
-
-<a name="region"></a>
-
-### Region
-
-- **Meta**: 
-  - **Description**: "Region with geo JSON polygon"
-- **ID**: <a href="#region">region</a>
-- **Optional (Unqualified)**: [ <a href="#tags">tags</a> ]
-- **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#label">label</a>, <a href="#active">active</a>, <a href="#area">area</a>, <a href="#metro">metro</a>, <a href="#description">description</a> ]
-- **Type**: document
-- **Example**: (required and optional field(s))
-```json
-{
-  "_id" : "9502c6ee8dcbb6398747454a",
-  "active" : false,
-  "area" : {
-    "coordinates" : [ [ [ [ -36.86707875471174, -24.271183768636334 ] ], [ [ 11.769876874825627, 69.52675212307241 ] ], [ [ -99.55487586163758, -81.88310180304629 ] ] ] ],
-    "type" : "Multipolygon"
-  },
-  "description" : "Another description",
-  "label" : "Label1",
-  "metro" : "LAMetro",
-  "tags" : [ "tag2" ]
-}
-```
-
-<a name="service_area"></a>
-
-### Service Area
-
-- **Meta**: 
-  - **Description**: "Service area as geo JSON polygon"
-- **ID**: <a href="#service_area">service_area</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Required (Unqualified)**: [ <a href="#geo_type">geo/type</a>, <a href="#geo_coordinates">geo/coordinates</a> ]
-- **Type**: document
-- **Example**: (required and optional field(s))
-```json
-{
-  "coordinates" : [ [ [ [ 38.219100914484784, 15.42099457931235 ] ], [ [ -46.41128473416964, -25.395030069007518 ] ] ] ],
-  "type" : "Multipolygon"
-}
-```
-
-<a name="vendor"></a>
-
-### Vendor
-
-- **Meta**: 
-  - **Description**: "Vendors information"
-- **ID**: <a href="#vendor">vendor</a>
-- **Optional (Unqualified)**: [ <a href="#address2">address2</a>, <a href="#service_area">service_area</a>, <a href="#country">country</a>, <a href="#metros">metros</a>, <a href="#tax_id">tax_id</a> ]
-- **Required (Unqualified)**: [ <a href="#_id">_id</a>, <a href="#vendor_name">vendor/name</a>, <a href="#active">active</a>, <a href="#description">description</a>, <a href="#contact">contact</a>, <a href="#address">address</a>, <a href="#city">city</a>, <a href="#state">state</a>, <a href="#zip">zip</a>, <a href="#email">email</a>, <a href="#phone">phone</a> ]
-- **Type**: document
-- **Example**: (required and optional field(s))
-```json
-{
-  "_id" : "abd888fbdc7780b43cbd5ada",
-  "active" : false,
-  "address" : "245 West 52nd",
-  "address2" : "Unit 101",
-  "city" : "San Francisco",
-  "contact" : "Jane Doe",
-  "country" : "MX",
-  "description" : "This is descriptive",
+  "address" : "34 Rue De Fleurs",
+  "address2" : "Apt. D",
+  "cell_phone" : "+1 (415) 622-1233",
+  "city" : "Tokyo",
+  "country" : "CH",
   "email" : "jane@acme.org",
-  "metros" : [ "LAMetro" ],
-  "name" : "Acme Hospitality",
-  "phone" : "(555) 555-1212",
-  "service_area" : {
-    "coordinates" : [ [ [ [ 6.97510445016664, 35.88294800494087 ] ] ] ],
-    "type" : "Multipolygon"
-  },
-  "state" : "TX",
-  "tax_id" : "81-5836038",
-  "zip" : "49372"
+  "first_name" : "Maria",
+  "home_phone" : "+42 34 2344 234",
+  "id" : "id2",
+  "label" : "Label #1",
+  "last_name" : "Lopez",
+  "province" : "ID",
+  "work_phone" : "+1 (415) 622-1233"
 }
 ```
 
-<a name="item_vendor"></a>
+<a name="line_item"></a>
 
-### Item/vendor
+### Line Item
 
-- **Meta**: 
-  - **Label**: "Vendor (internal to Item)"
-  - **Description**: "Vendor ID"
-- **ID**: <a href="#item_vendor">item/vendor</a>
-- **Optional (Unqualified)**: [ <a href="#unit_cost">unit_cost</a>, <a href="#unit_cost_basis">unit_cost_basis</a>, <a href="#additional_charges">additional_charges</a> ]
-- **Required (Unqualified)**: [ <a href="#ref_vendor">ref/vendor</a>, <a href="#ref_region">ref/region</a> ]
-- **Type**: document
+- **ID**: <a href="#line_item">line_item</a>
+- **Optional (Unqualified)**: [ <a href="#amount">amount</a>, <a href="#total">total</a>, <a href="#subtotal">subtotal</a>, <a href="#charge">charge</a>, <a href="#fee">fee</a> ]
+- **Required (Unqualified)**: [ <a href="#product_id">product_id</a>, <a href="#count">count</a>, <a href="#unit_cost">unit_cost</a> ]
+- **Type**: :document
 - **Example**: (required and optional field(s))
 ```json
 {
-  "additional_charges" : [ {
-    "amount" : 43.23,
-    "charge_id" : "42544c43efdcc0ef69366376",
-    "charge_type" : "tax",
-    "charge_unit" : "$",
-    "label" : "Label1"
-  }, {
-    "amount" : 99.32,
-    "charge_id" : "f4df12f48f690346abb1cc8d",
-    "charge_type" : "fee",
-    "charge_unit" : "$",
-    "label" : "Label2"
+  "amount" : 3.23,
+  "charge" : 42.42,
+  "count" : 999,
+  "fee" : 99.99,
+  "product_id" : "id1",
+  "subtotal" : 0.34,
+  "total" : 42.42,
+  "unit_cost" : 1.23
+}
+```
+
+<a name="manufacturer"></a>
+
+### Manufacturer
+
+- **ID**: <a href="#manufacturer">manufacturer</a>
+- **Optional (Unqualified)**: [ <a href="#address2">address2</a>, <a href="#contact_email">contact_email</a>, <a href="#phone">phone</a> ]
+- **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#name">name</a>, <a href="#address">address</a>, <a href="#city">city</a>, <a href="#province">province</a>, <a href="#postal_code">postal_code</a>, <a href="#country">country</a> ]
+- **Type**: :document
+- **Example**: (required and optional field(s))
+```json
+{
+  "address" : "123 Main St.",
+  "address2" : "Suite 4100",
+  "city" : "Beijing",
+  "contact_email" : "mulan@kemper.io",
+  "country" : "CH",
+  "id" : "id1",
+  "name" : "Name A",
+  "phone" : "+42 34 2344 234",
+  "postal_code" : "89521",
+  "province" : "ID"
+}
+```
+
+<a name="order"></a>
+
+### Order
+
+- **ID**: <a href="#order">order</a>
+- **Optional (Unqualified)**: [ <a href="#total">total</a>, <a href="#subtotal">subtotal</a>, <a href="#taxes">taxes</a>, <a href="#fees">fees</a>, <a href="#charges">charges</a> ]
+- **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#line_items">line_items</a>, <a href="#customer_id">customer_id</a>, <a href="#total">total</a>, <a href="#subtotal">subtotal</a>, <a href="#amount">amount</a> ]
+- **Type**: :document
+- **Example**: (required and optional field(s))
+```json
+{
+  "amount" : 1.23,
+  "charges" : 3.23,
+  "customer_id" : "id1",
+  "fees" : 1.23,
+  "id" : "id1",
+  "line_items" : [ {
+    "amount" : 1.23,
+    "charge" : 0.34,
+    "count" : 12,
+    "fee" : 42.42,
+    "product_id" : "id1",
+    "subtotal" : 99.99,
+    "total" : 42.42,
+    "unit_cost" : 3.23
   } ],
-  "region" : "d54f736e513a79ba26aaf0ce",
-  "unit_cost" : 1.23,
-  "unit_cost_basis" : "per_unit",
-  "vendor" : "c0e04ddc0b68f0f0cd80d406"
+  "subtotal" : 1.23,
+  "taxes" : 0.34,
+  "total" : 0.34
+}
+```
+
+<a name="person"></a>
+
+### Person
+
+- **Meta**: 
+  - **Description**: "Person"
+- **ID**: <a href="#person">person</a>
+- **Optional (Unqualified)**: [ <a href="#active">active</a>, <a href="#address2">address2</a>, <a href="#email">email</a>, <a href="#cell_phone">cell_phone</a>, <a href="#work_phone">work_phone</a>, <a href="#home_phone">home_phone</a>, <a href="#long_lat">long_lat</a>, <a href="#tags">tags</a> ]
+- **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#first_name">first_name</a>, <a href="#last_name">last_name</a>, <a href="#address">address</a>, <a href="#province">province</a>, <a href="#city">city</a>, <a href="#country">country</a>, <a href="#province">province</a> ]
+- **Type**: :document
+- **Example**: (required and optional field(s))
+```json
+{
+  "active" : true,
+  "address" : "123 Main St.",
+  "address2" : "#10",
+  "cell_phone" : "+42 34 2344 234",
+  "city" : "Las Vegas",
+  "country" : "FR",
+  "email" : "jane@acme.org",
+  "first_name" : "Maria",
+  "home_phone" : "+1 (415) 622-1233",
+  "id" : "id2",
+  "last_name" : "Chang",
+  "long_lat" : [ -21.651103263566483, 18.47666560831688 ],
+  "province" : "NV",
+  "tags" : [ "tag5", "tag3", "tag4" ],
+  "work_phone" : "+1 (415) 622-1233"
+}
+```
+
+<a name="product"></a>
+
+### Product
+
+- **ID**: <a href="#product">product</a>
+- **Optional (Unqualified)**: [ <a href="#sku">sku</a>, <a href="#count">count</a>, <a href="#manufacturer_id">manufacturer_id</a> ]
+- **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#unit_cost">unit_cost</a> ]
+- **Type**: :document
+- **Example**: (required and optional field(s))
+```json
+{
+  "count" : 3,
+  "id" : "id1",
+  "manufacturer_id" : "man2",
+  "sku" : "sku99",
+  "unit_cost" : 42.42
 }
 ```
 
 ## Fields
-
-<a name="_id"></a>
-
-### ID
-
-- **Meta**: 
-  - **Description**: "MongoDB identifier"
-- **Chars**: "abcdef0123456789"
-- **ID**: <a href="#_id">_id</a>
-- **Max**: 24
-- **Min**: 24
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#item">item</a>, <a href="#region">region</a> ]
-- **Type**: string
-- **Example**:
-```json
-"c0aa2deb4252042e26293234"
-```
 
 <a name="active"></a>
 
@@ -328,35 +243,12 @@
 - **Meta**: 
   - **Description**: "Active flag (true/false)"
 - **ID**: <a href="#active">active</a>
-- **Parent ID**: diction/boolean
-- **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#item">item</a>, <a href="#region">region</a> ]
-- **Type**: boolean
+- **Parent ID**: :diction/boolean
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
+- **Type**: :boolean
 - **Example**:
 ```json
-false
-```
-
-<a name="additional_charges"></a>
-
-### Additional Charges
-
-- **Meta**: 
-  - **Description**: "Additional charges"
-  - **Sensible Min**: 1
-  - **Sensible Max**: 3
-- **ID**: <a href="#additional_charges">additional_charges</a>
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
-- **Type**: vector
-- **Vector Of**: <a href="#additional_charge">additional_charge</a>
-- **Example**:
-```json
-[ {
-  "amount" : 99.32,
-  "charge_id" : "d9c60df58d91f6e8c8cc03a9",
-  "charge_type" : "tax",
-  "charge_unit" : "%",
-  "label" : "Label 99"
-} ]
+true
 ```
 
 <a name="address"></a>
@@ -364,17 +256,17 @@ false
 ### Address
 
 - **Meta**: 
-  - **Description**: "Street address"
-  - **Sensible Values**: [ "123 Main Street", "245 West 52nd", "1A Unicorn Way" ]
+  - **Description**: "Address line."
+  - **Sensible Values**: [ "123 Main St.", "34 Rue De Fleurs" ]
 - **ID**: <a href="#address">address</a>
-- **Max**: 64
-- **Min**: 5
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
+- **Max**: 100
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"245 West 52nd"
+"123 Main St."
 ```
 
 <a name="address2"></a>
@@ -382,17 +274,17 @@ false
 ### Address2
 
 - **Meta**: 
-  - **Description**: "Optional address line (used for units/numbers)"
-  - **Sensible Values**: [ "Unit 101", "Suite 2A", "#42" ]
+  - **Description**: "Address line #2 for units, suites, etc."
+  - **Sensible Values**: [ "Unit 42", "#10", "Apt. D", "Suite 4100" ]
 - **ID**: <a href="#address2">address2</a>
-- **Max**: 64
+- **Max**: 100
 - **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"Suite 2A"
+"Unit 42"
 ```
 
 <a name="amount"></a>
@@ -400,98 +292,67 @@ false
 ### Amount
 
 - **Meta**: 
-  - **Description**: "Amount in currency"
-  - **Sensible Values**: [ 1.23, 43.23, 99.32 ]
+  - **Description**: "Unit cost."
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
 - **ID**: <a href="#amount">amount</a>
-- **Parent ID**: diction/double
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: double
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#line_item">line_item</a>, <a href="#order">order</a> ]
+- **Type**: :double
 - **Example**:
 ```json
-43.23
+3.23
 ```
 
-<a name="categories"></a>
+<a name="cell_phone"></a>
 
-### Categories
+### Cell Phone
 
 - **Meta**: 
-  - **Description**: "Categories"
-  - **Sensible Min**: 1
-  - **Sensible Max**: 3
-- **ID**: <a href="#categories">categories</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: vector
-- **Vector Of**: <a href="#category">category</a>
+  - **Description**: "Cell phone"
+  - **Sensible Values**: [ "+1 (415) 622-1233", "+42 34 2344 234" ]
+- **ID**: <a href="#cell_phone">cell_phone</a>
+- **Max**: 30
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-[ "Photography" ]
+"+42 34 2344 234"
 ```
 
-<a name="category"></a>
+<a name="charge"></a>
 
-### Category
+### Charge
 
 - **Meta**: 
-  - **Description**: "Category"
-  - **Sensible Values**: [ "Photography", "Lunch", "Dinner", "Snack", "Breakfast" ]
-- **ID**: <a href="#category">category</a>
-- **Max**: 64
-- **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: string
+  - **Description**: "Charge"
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+  - **Label**: "Charge"
+- **ID**: <a href="#charge">charge</a>
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#line_item">line_item</a> ]
+- **Type**: :double
 - **Example**:
 ```json
-"Lunch"
+0.34
 ```
 
-<a name="charge_id"></a>
+<a name="charges"></a>
 
-### Charge ID
-
-- **Meta**: 
-  - **Description**: "Charge Identifier"
-- **Chars**: "abcdef0123456789"
-- **ID**: <a href="#charge_id">charge_id</a>
-- **Max**: 24
-- **Min**: 24
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: string
-- **Example**:
-```json
-"7e2404a3f99ccd981ae1502a"
-```
-
-<a name="charge_type"></a>
-
-### Charge Type
+### Charges
 
 - **Meta**: 
-  - **Description**: "Charge Type"
-- **Enum**: [ "fee", "tax" ]
-- **ID**: <a href="#charge_type">charge_type</a>
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: enum
+  - **Description**: "Charges"
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+  - **Label**: "Charges"
+- **ID**: <a href="#charges">charges</a>
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#order">order</a> ]
+- **Type**: :double
 - **Example**:
 ```json
-"fee"
-```
-
-<a name="charge_unit"></a>
-
-### Charge Unit
-
-- **Meta**: 
-  - **Description**: "Charge Unit ($/#)"
-- **Enum**: [ "%", "$" ]
-- **ID**: <a href="#charge_unit">charge_unit</a>
-- **Referenced By**: [ <a href="#additional_charge">additional_charge</a> ]
-- **Type**: enum
-- **Example**:
-```json
-"$"
+99.99
 ```
 
 <a name="city"></a>
@@ -499,35 +360,52 @@ false
 ### City
 
 - **Meta**: 
-  - **Description**: "City/village"
-  - **Sensible Values**: [ "New York", "Philadelphia", "San Francisco", "Virginia City" ]
+  - **Description**: "City or town."
+  - **Sensible Values**: [ "Las Vegas", "Paris", "London", "Beijing", "Tokyo" ]
 - **ID**: <a href="#city">city</a>
-- **Max**: 64
-- **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
+- **Max**: 50
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"San Francisco"
+"London"
 ```
 
-<a name="contact"></a>
+<a name="contact_email"></a>
 
-### Contact
+### Contact Email
 
 - **Meta**: 
-  - **Description**: "Contact info"
-  - **Sensible Values**: [ "Jane Doe", "Carlos Ruiz", "Thuyen Gnuyen" ]
-- **ID**: <a href="#contact">contact</a>
-- **Max**: 100
-- **Min**: 2
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
+  - **Description**: "Contact email address"
+  - **Sensible Values**: [ "jane@acme.org", "mulan@kemper.io" ]
+- **ID**: <a href="#contact_email">contact_email</a>
+- **Max**: 64
+- **Min**: 0
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
+- **Regex Pattern**: ".+@.+..{2,20}"
+- **Type**: :string
 - **Example**:
 ```json
-"Thuyen Gnuyen"
+"mulan@kemper.io"
+```
+
+<a name="count"></a>
+
+### Count
+
+- **Meta**: 
+  - **Description**: "Count."
+  - **Sensible Values**: [ 12, 3, 999, 4242, 342 ]
+- **ID**: <a href="#count">count</a>
+- **Parent ID**: :diction/long
+- **Referenced By**: [ <a href="#product">product</a>, <a href="#line_item">line_item</a> ]
+- **Type**: :long
+- **Example**:
+```json
+12
 ```
 
 <a name="country"></a>
@@ -535,52 +413,52 @@ false
 ### Country
 
 - **Meta**: 
-  - **Description**: "Country/nation"
-  - **Sensible Values**: [ "US", "CA", "MX" ]
+  - **Description**: "Country code."
+  - **Sensible Values**: [ "US", "CH", "FR" ]
 - **ID**: <a href="#country">country</a>
 - **Max**: 64
 - **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"US"
+"FR"
 ```
 
-<a name="description"></a>
+<a name="customer_id"></a>
 
-### Description
-
-- **Meta**: 
-  - **Description**: "Description..."
-  - **Sensible Values**: [ "Something descriptive", "Another description", "This is descriptive" ]
-- **ID**: <a href="#description">description</a>
-- **Max**: 100
-- **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a>, <a href="#region">region</a> ]
-- **Type**: string
-- **Example**:
-```json
-"This is descriptive"
-```
-
-<a name="ein"></a>
-
-### EIN
+### Customer ID
 
 - **Meta**: 
-  - **Description**: "EIN IRS tax identifier"
-- **ID**: <a href="#ein">ein</a>
+  - **Description**: "Customer ID"
+  - **Sensible Values**: [ "id1", "id2", "abcdef.id" ]
+  - **Label**: "Customer ID"
+- **ID**: <a href="#customer_id">customer_id</a>
 - **Max**: 64
 - **Min**: 0
-- **Parent ID**: diction/string
-- **Regex Pattern**: "\d{2}-\d{7}"
-- **Type**: string
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#order">order</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"94-0901021"
+"id1"
+```
+
+<a name="delivery_fee"></a>
+
+### Delivery Fee
+
+- **Meta**: 
+  - **Description**: "Delivery fee"
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+  - **Label**: "Delivery Fee"
+- **ID**: <a href="#delivery_fee">delivery_fee</a>
+- **Parent ID**: :diction/double
+- **Type**: :double
+- **Example**:
+```json
+99.99
 ```
 
 <a name="email"></a>
@@ -593,44 +471,116 @@ false
 - **ID**: <a href="#email">email</a>
 - **Max**: 64
 - **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Regex Pattern**: ".+@.+..{2,20}"
-- **Type**: string
+- **Type**: :string
 - **Example**:
 ```json
-"jane@acme.org"
+"mulan@cater.io"
 ```
 
-<a name="image_id"></a>
+<a name="fee"></a>
 
-### Image ID
+### Fee
 
 - **Meta**: 
-  - **Description**: "Cloudinary image id"
-- **ID**: <a href="#image_id">image_id</a>
-- **Max**: 8
-- **Min**: 4
-- **Parent ID**: diction/string
-- **Type**: string
+  - **Description**: "Fee."
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+- **ID**: <a href="#fee">fee</a>
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#line_item">line_item</a> ]
+- **Type**: :double
 - **Example**:
 ```json
-"qm6eOd"
+42.42
 ```
 
-<a name="image_ids"></a>
+<a name="fees"></a>
 
-### Image IDs
+### Fees
 
 - **Meta**: 
-  - **Description**: "Vector of image ids."
-- **ID**: <a href="#image_ids">image_ids</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: vector
-- **Vector Of**: <a href="#image_id">image_id</a>
+  - **Description**: "Fees"
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+  - **Label**: "Fees"
+- **ID**: <a href="#fees">fees</a>
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#order">order</a> ]
+- **Type**: :double
 - **Example**:
 ```json
-[ "Hbih", " 4o8dmu", "8UYAI" ]
+1.23
+```
+
+<a name="first_name"></a>
+
+### First Name
+
+- **Meta**: 
+  - **Description**: "First or given name."
+  - **Sensible Values**: [ "John", "Jane", "Juan", "Maria", "Abhul" ]
+- **ID**: <a href="#first_name">first_name</a>
+- **Max**: 50
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
+- **Type**: :string
+- **Example**:
+```json
+"Juan"
+```
+
+<a name="home_phone"></a>
+
+### Home Phone
+
+- **Meta**: 
+  - **Description**: "Home phone"
+  - **Sensible Values**: [ "+1 (415) 622-1233", "+42 34 2344 234" ]
+- **ID**: <a href="#home_phone">home_phone</a>
+- **Max**: 30
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
+- **Type**: :string
+- **Example**:
+```json
+"+42 34 2344 234"
+```
+
+<a name="id"></a>
+
+### ID
+
+- **Meta**: 
+  - **Description**: "Unique identifier."
+  - **Sensible Values**: [ "id1", "id2", "abcdef.id" ]
+- **ID**: <a href="#id">id</a>
+- **Max**: 64
+- **Min**: 0
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#product">product</a>, <a href="#manufacturer">manufacturer</a>, <a href="#order">order</a> ]
+- **Type**: :string
+- **Example**:
+```json
+"abcdef.id"
+```
+
+<a name="ids"></a>
+
+### IDs
+
+- **Meta**: 
+  - **Description**: "Unique identifiers."
+  - **Sensible Min**: 1
+  - **Sensible Max**: 4
+- **ID**: <a href="#ids">ids</a>
+- **Type**: :vector
+- **Vector Of**: <a href="#id">id</a>
+- **Example**:
+```json
+[ "id2" ]
 ```
 
 <a name="label"></a>
@@ -639,16 +589,34 @@ false
 
 - **Meta**: 
   - **Description**: "Label"
-  - **Sensible Values**: [ "Label1", "Label2", "Label 99" ]
+  - **Sensible Values**: [ "Label #1", "Label A", "Label Z" ]
 - **ID**: <a href="#label">label</a>
-- **Max**: 64
-- **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a>, <a href="#additional_charge">additional_charge</a> ]
-- **Type**: string
+- **Max**: 100
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#customer">customer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"Label 99"
+"Label #1"
+```
+
+<a name="last_name"></a>
+
+### Last Name
+
+- **Meta**: 
+  - **Description**: "Last name or surname."
+  - **Sensible Values**: [ "Smith", "Lopez", "Nguyen", "Chang" ]
+- **ID**: <a href="#last_name">last_name</a>
+- **Max**: 50
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
+- **Type**: :string
+- **Example**:
+```json
+"Lopez"
 ```
 
 <a name="latitude"></a>
@@ -660,11 +628,46 @@ false
 - **ID**: <a href="#latitude">latitude</a>
 - **Max**: 90.0
 - **Min**: -90.0
-- **Parent ID**: diction/double
-- **Type**: double
+- **Parent ID**: :diction/double
+- **Type**: :double
 - **Example**:
 ```json
-62.37568774003813
+-5.420207018404454
+```
+
+<a name="line_items"></a>
+
+### Line Items
+
+- **Meta**: 
+  - **Description**: "Line items."
+  - **Sensible Min**: 1
+  - **Sensible Max**: 3
+- **ID**: <a href="#line_items">line_items</a>
+- **Referenced By**: [ <a href="#order">order</a> ]
+- **Type**: :vector
+- **Vector Of**: <a href="#line_item">line_item</a>
+- **Example**:
+```json
+[ {
+  "amount" : 0.34,
+  "charge" : 3.23,
+  "count" : 999,
+  "fee" : 42.42,
+  "product_id" : "id2",
+  "subtotal" : 42.42,
+  "total" : 1.23,
+  "unit_cost" : 42.42
+}, {
+  "amount" : 99.99,
+  "charge" : 99.99,
+  "count" : 342,
+  "fee" : 0.34,
+  "product_id" : "id1",
+  "subtotal" : 3.23,
+  "total" : 42.42,
+  "unit_cost" : 99.99
+} ]
 ```
 
 <a name="long_lat"></a>
@@ -673,12 +676,13 @@ false
 
 - **Meta**: 
   - **Description**: "Longitude and latitude pair"
-- **ID**: <a href="#long_lat">long-lat</a>
+- **ID**: <a href="#long_lat">long_lat</a>
+- **Referenced By**: [ <a href="#person">person</a> ]
 - **Tuple**: [ <a href="#longitude">longitude</a>, <a href="#latitude">latitude</a> ]
-- **Type**: tuple
+- **Type**: :tuple
 - **Example**:
 ```json
-[ -71.2101154069711, 87.39569963119123 ]
+[ -175.462624876922, 49.14096630720664 ]
 ```
 
 <a name="long_lats"></a>
@@ -689,14 +693,14 @@ false
   - **Description**: "List of longitude/latitude pairs."
   - **Sensible Min**: 1
   - **Sensible Max**: 1
-- **ID**: <a href="#long_lats">long-lats</a>
+- **ID**: <a href="#long_lats">long_lats</a>
 - **Max**: 10
 - **Min**: 1
-- **Type**: vector
-- **Vector Of**: <a href="#long_lat">long-lat</a>
+- **Type**: :vector
+- **Vector Of**: <a href="#long_lat">long_lat</a>
 - **Example**:
 ```json
-[ [ -27.770607559807445, 24.58490503521419 ] ]
+[ [ 131.93261999115862, -45.08045427806875 ] ]
 ```
 
 <a name="longitude"></a>
@@ -708,60 +712,82 @@ false
 - **ID**: <a href="#longitude">longitude</a>
 - **Max**: 180.0
 - **Min**: -180.0
-- **Parent ID**: diction/double
-- **Type**: double
+- **Parent ID**: :diction/double
+- **Type**: :double
 - **Example**:
 ```json
-148.21559631885435
+-87.3967189618834
 ```
 
-<a name="metro"></a>
+<a name="manufacturer_id"></a>
 
-### Metro
+### Manufacturer ID
 
 - **Meta**: 
-  - **Description**: "Metro areas"
-- **Enum**: [ "LAMetro", "NYMetro", "SFBay" ]
-- **ID**: <a href="#metro">metro</a>
-- **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a> ]
-- **Type**: enum
+  - **Description**: "Manufacturer ID"
+  - **Sensible Values**: [ "man1", "man2", "man3", "man99" ]
+- **ID**: <a href="#manufacturer_id">manufacturer_id</a>
+- **Max**: 64
+- **Min**: 0
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#product">product</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"SFBay"
+"man3"
 ```
 
-<a name="metros"></a>
+<a name="name"></a>
 
-### Metros
+### Name
 
 - **Meta**: 
-  - **Description**: "Set of metro areas"
-  - **Sensible Min**: 1
-  - **Sensible Max**: 3
-- **ID**: <a href="#metros">metros</a>
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Set Of**: <a href="#metro">metro</a>
-- **Type**: set
+  - **Description**: "Name"
+  - **Sensible Values**: [ "Name #1", "Name A", "Name as such" ]
+- **ID**: <a href="#name">name</a>
+- **Max**: 100
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-[ "LAMetro" ]
+"Name #1"
 ```
 
-<a name="moid"></a>
+<a name="notes"></a>
 
-### Moid
+### Notes
 
 - **Meta**: 
-  - **Description**: "MongoDB string id"
-- **Chars**: "abcdef0123456789"
-- **ID**: <a href="#moid">moid</a>
-- **Max**: 24
-- **Min**: 24
-- **Parent ID**: diction/string
-- **Type**: string
+  - **Description**: "Notes"
+  - **Sensible Values**: [ "Some notes", "Notes are here", "And more notes" ]
+- **ID**: <a href="#notes">notes</a>
+- **Max**: 64
+- **Min**: 0
+- **Parent ID**: :diction/string
+- **Type**: :string
 - **Example**:
 ```json
-"5fb098475900737f2fe71e43"
+"Notes are here"
+```
+
+<a name="notification_email"></a>
+
+### Notification Email
+
+- **Meta**: 
+  - **Description**: "Automated notification address"
+  - **Sensible Values**: [ "orders@acme.org", "fulfilment@sunshine.io" ]
+- **ID**: <a href="#notification_email">notification_email</a>
+- **Max**: 64
+- **Min**: 0
+- **Parent ID**: :diction/string
+- **Regex Pattern**: ".+@.+..{2,20}"
+- **Type**: :string
+- **Example**:
+```json
+"orders@acme.org"
 ```
 
 <a name="phone"></a>
@@ -770,52 +796,121 @@ false
 
 - **Meta**: 
   - **Description**: "Phone number"
-  - **Sensible Values**: [ "(555) 555-1212", "(213) 555-1761" ]
+  - **Sensible Values**: [ "+1 (415) 622-1233", "+42 34 2344 234" ]
 - **ID**: <a href="#phone">phone</a>
-- **Max**: 64
-- **Min**: 10
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
+- **Max**: 30
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"(555) 555-1212"
+"+42 34 2344 234"
 ```
 
-<a name="state"></a>
+<a name="postal_code"></a>
 
-### State
-
-- **Meta**: 
-  - **Description**: "State/province"
-  - **Sensible Values**: [ "CA", "NY", "TX" ]
-- **ID**: <a href="#state">state</a>
-- **Max**: 2
-- **Min**: 2
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-- **Example**:
-```json
-"CA"
-```
-
-<a name="subcategory"></a>
-
-### Subcategory
+### Postal Code
 
 - **Meta**: 
-  - **Description**: "Sub-Category"
-  - **Sensible Values**: [ "Subcat1", "Subcat2", "Subcat99" ]
-- **ID**: <a href="#subcategory">subcategory</a>
+  - **Description**: "Postal or zip code."
+  - **Sensible Values**: [ "89521", "NR14 7PZ" ]
+- **ID**: <a href="#postal_code">postal_code</a>
 - **Max**: 64
 - **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: string
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-"Subcat2"
+"NR14 7PZ"
+```
+
+<a name="product_id"></a>
+
+### Product ID
+
+- **Meta**: 
+  - **Description**: "Product ID."
+  - **Sensible Values**: [ "id1", "id2", "abcdef.id" ]
+- **ID**: <a href="#product_id">product_id</a>
+- **Max**: 64
+- **Min**: 0
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#line_item">line_item</a> ]
+- **Type**: :string
+- **Example**:
+```json
+"abcdef.id"
+```
+
+<a name="province"></a>
+
+### Province
+
+- **Meta**: 
+  - **Description**: "Province or state."
+  - **Sensible Values**: [ "NV", "ID", "WY" ]
+- **ID**: <a href="#province">province</a>
+- **Max**: 50
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
+- **Type**: :string
+- **Example**:
+```json
+"NV"
+```
+
+<a name="sales_tax"></a>
+
+### Sales Tax
+
+- **Meta**: 
+  - **Description**: "Sales Tax"
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+  - **Label**: "Sales Tax"
+- **ID**: <a href="#sales_tax">sales_tax</a>
+- **Parent ID**: :diction/double
+- **Type**: :double
+- **Example**:
+```json
+1.23
+```
+
+<a name="sku"></a>
+
+### Sku
+
+- **Meta**: 
+  - **Description**: "SKU"
+  - **Label**: "SKU"
+  - **Sensible Values**: [ "sku1", "sku2", "sku99" ]
+- **ID**: <a href="#sku">sku</a>
+- **Max**: 50
+- **Min**: 1
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#product">product</a> ]
+- **Type**: :string
+- **Example**:
+```json
+"sku99"
+```
+
+<a name="subtotal"></a>
+
+### Subtotal
+
+- **Meta**: 
+  - **Description**: "Subtotal."
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+- **ID**: <a href="#subtotal">subtotal</a>
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#line_item">line_item</a>, <a href="#order">order</a> ]
+- **Type**: :double
+- **Example**:
+```json
+42.42
 ```
 
 <a name="tag"></a>
@@ -828,11 +923,11 @@ false
 - **ID**: <a href="#tag">tag</a>
 - **Max**: 32
 - **Min**: 2
-- **Parent ID**: diction/string
-- **Type**: string
+- **Parent ID**: :diction/string
+- **Type**: :string
 - **Example**:
 ```json
-"tag5"
+"tag3"
 ```
 
 <a name="tags"></a>
@@ -846,30 +941,60 @@ false
 - **ID**: <a href="#tags">tags</a>
 - **Max**: 12
 - **Min**: 1
-- **Referenced By**: [ <a href="#item">item</a>, <a href="#region">region</a> ]
+- **Referenced By**: [ <a href="#person">person</a> ]
 - **Set Of**: <a href="#tag">tag</a>
-- **Type**: set
+- **Type**: :set
 - **Example**:
 ```json
-[ "tag99" ]
+[ "tag5", "tag4", "tag1" ]
 ```
 
-<a name="tax_id"></a>
+<a name="tax"></a>
 
-### Tax ID
+### Tax
 
 - **Meta**: 
-  - **Description**: "Tax Identifier"
-- **ID**: <a href="#tax_id">tax_id</a>
-- **Max**: 64
-- **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Regex Pattern**: "\d{2}-\d{7}"
-- **Type**: string
+  - **Description**: "Tax."
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+- **ID**: <a href="#tax">tax</a>
+- **Parent ID**: :diction/double
+- **Type**: :double
 - **Example**:
 ```json
-"62-8098220"
+99.99
+```
+
+<a name="taxes"></a>
+
+### Taxes
+
+- **Meta**: 
+  - **Description**: "Taxes"
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+  - **Label**: "Taxes"
+- **ID**: <a href="#taxes">taxes</a>
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#order">order</a> ]
+- **Type**: :double
+- **Example**:
+```json
+99.99
+```
+
+<a name="total"></a>
+
+### Total
+
+- **Meta**: 
+  - **Description**: "Total"
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
+- **ID**: <a href="#total">total</a>
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#line_item">line_item</a>, <a href="#order">order</a> ]
+- **Type**: :double
+- **Example**:
+```json
+99.99
 ```
 
 <a name="unit_cost"></a>
@@ -877,252 +1002,32 @@ false
 ### Unit Cost
 
 - **Meta**: 
-  - **Description**: "Cost per unit"
-  - **Sensible Values**: [ 32.32, 99.32, 1.23 ]
+  - **Description**: "Unit cost."
+  - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
 - **ID**: <a href="#unit_cost">unit_cost</a>
-- **Min**: 0
-- **Parent ID**: diction/double
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
-- **Type**: double
+- **Parent ID**: :diction/double
+- **Referenced By**: [ <a href="#product">product</a>, <a href="#line_item">line_item</a> ]
+- **Type**: :double
 - **Example**:
 ```json
-32.32
+3.23
 ```
 
-<a name="unit_cost_basis"></a>
+<a name="work_phone"></a>
 
-### Unit Cost Basis
-
-- **Meta**: 
-  - **Description**: "Basis for unit cost"
-- **Enum**: [ "per_person", "per_unit" ]
-- **ID**: <a href="#unit_cost_basis">unit_cost_basis</a>
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a>, <a href="#item">item</a> ]
-- **Type**: enum
-- **Example**:
-```json
-"per_unit"
-```
-
-<a name="use_type"></a>
-
-### Use Type
+### Work Phone
 
 - **Meta**: 
-  - **Description**: "Use type for items"
-- **Enum**: [ "Off-Site", "Event", "Production" ]
-- **ID**: <a href="#use_type">use_type</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: enum
-- **Example**:
-```json
-"Event"
-```
-
-<a name="visible_on_listing"></a>
-
-### Visible On Listing
-
-- **Meta**: 
-  - **Description**: "Will item be visible on the listing"
-- **ID**: <a href="#visible_on_listing">visible_on_listing</a>
-- **Parent ID**: diction/boolean
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: boolean
-- **Example**:
-```json
-false
-```
-
-<a name="zip"></a>
-
-### Zip
-
-- **Meta**: 
-  - **Description**: "Zip/postal code"
-- **ID**: <a href="#zip">zip</a>
-- **Max**: 64
-- **Min**: 0
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Regex Pattern**: "\d{5}"
-- **Type**: string
-- **Example**:
-```json
-"82225"
-```
-
-<a name="geo_coordinates"></a>
-
-### Geo/coordinates
-
-- **Meta**: 
-  - **Description**: "List of geo polygons"
-- **ID**: <a href="#geo_coordinates">geo/coordinates</a>
-- **Max**: 1
+  - **Description**: "Work phone"
+  - **Sensible Values**: [ "+1 (415) 622-1233", "+42 34 2344 234" ]
+- **ID**: <a href="#work_phone">work_phone</a>
+- **Max**: 30
 - **Min**: 1
-- **Referenced By**: [ <a href="#area">area</a>, <a href="#service_area">service_area</a> ]
-- **Type**: vector
-- **Vector Of**: <a href="#geo_polygon">geo/polygon</a>
+- **Parent ID**: :diction/string
+- **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
+- **Type**: :string
 - **Example**:
 ```json
-[ [ [ [ 30.977617098936093, 83.24500301997321 ] ], [ [ -93.09406458941382, 14.052021829478491 ] ], [ [ -8.187376576671511, -87.33542317911252 ] ] ] ]
-```
-
-<a name="geo_polygon"></a>
-
-### Geo/polygon
-
-- **Meta**: 
-  - **Description**: "List of lat/longs"
-- **ID**: <a href="#geo_polygon">geo/polygon</a>
-- **Max**: 3
-- **Min**: 1
-- **Type**: vector
-- **Vector Of**: <a href="#long_lats">long-lats</a>
-- **Example**:
-```json
-[ [ [ 92.9484460700553, 46.03952618349089 ] ], [ [ -52.92224213371662, -43.02093500601627 ] ] ]
-```
-
-<a name="geo_type"></a>
-
-### Geo/type
-
-- **Meta**: 
-  - **Description**: "Geo JSON type"
-- **Enum**: [ "Multipolygon" ]
-- **ID**: <a href="#geo_type">geo/type</a>
-- **Referenced By**: [ <a href="#area">area</a>, <a href="#service_area">service_area</a> ]
-- **Type**: enum
-- **Example**:
-```json
-"Multipolygon"
-```
-
-<a name="item_vendors"></a>
-
-### Item/vendors
-
-- **Meta**: 
-  - **Description**: "List of vendors per item"
-  - **Sensible Min**: 1
-  - **Sensible Max**: 3
-- **ID**: <a href="#item_vendors">item/vendors</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: vector
-- **Vector Of**: <a href="#item_vendor">item/vendor</a>
-- **Example**:
-```json
-[ {
-  "additional_charges" : [ {
-    "amount" : 1.23,
-    "charge_id" : "3e43e786d649915f9f15d830",
-    "charge_type" : "tax",
-    "charge_unit" : "$",
-    "label" : "Label2"
-  }, {
-    "amount" : 99.32,
-    "charge_id" : "9153d4192a83b2a3733cdef9",
-    "charge_type" : "tax",
-    "charge_unit" : "$",
-    "label" : "Label2"
-  } ],
-  "region" : "538faaff7d817a5a549b14bc",
-  "unit_cost" : 32.32,
-  "unit_cost_basis" : "per_person",
-  "vendor" : "918313d2e1f2ef3bb8087535"
-} ]
-```
-
-<a name="ref_region"></a>
-
-### Ref/region
-
-- **Meta**: 
-  - **Description**: "Region id"
-  - **Reference**: <a href="#region">region</a>
-- **Chars**: "abcdef0123456789"
-- **ID**: <a href="#ref_region">ref/region</a>
-- **Max**: 24
-- **Min**: 24
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a> ]
-- **Type**: string
-- **Example**:
-```json
-"84f94e0c09795e420edb98d5"
-```
-
-<a name="ref_regions"></a>
-
-### Ref/regions
-
-- **Meta**: 
-  - **Description**: "List of region ids"
-  - **Sensible Min**: 1
-  - **Sensible Max**: 3
-- **ID**: <a href="#ref_regions">ref/regions</a>
-- **Referenced By**: [ <a href="#item">item</a> ]
-- **Type**: vector
-- **Vector Of**: <a href="#ref_region">ref/region</a>
-- **Example**:
-```json
-[ "8d512d0b81915a4997382f37" ]
-```
-
-<a name="ref_vendor"></a>
-
-### Ref/vendor
-
-- **Meta**: 
-  - **Description**: "Vendor id"
-  - **Reference**: <a href="#vendor">vendor</a>
-- **Chars**: "abcdef0123456789"
-- **ID**: <a href="#ref_vendor">ref/vendor</a>
-- **Max**: 24
-- **Min**: 24
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#item_vendor">item/vendor</a> ]
-- **Type**: string
-- **Example**:
-```json
-"a2f0032e117666b61ff43f11"
-```
-
-<a name="ref_vendors"></a>
-
-### Ref/vendors
-
-- **Meta**: 
-  - **Description**: "List of vendor ids"
-  - **Sensible Min**: 1
-  - **Sensible Max**: 3
-- **ID**: <a href="#ref_vendors">ref/vendors</a>
-- **Max**: 20
-- **Min**: 0
-- **Type**: vector
-- **Vector Of**: <a href="#ref_vendor">ref/vendor</a>
-- **Example**:
-```json
-[ "5c4de73f29a99c4708de106d" ]
-```
-
-<a name="vendor_name"></a>
-
-### Vendor/name
-
-- **Meta**: 
-  - **Description**: "Vendor name"
-  - **Sensible Values**: [ "Acme Hospitality", "Bars and Bells", "Frida's Good Eats" ]
-- **ID**: <a href="#vendor_name">vendor/name</a>
-- **Max**: 64
-- **Min**: 2
-- **Parent ID**: diction/string
-- **Referenced By**: [ <a href="#vendor">vendor</a> ]
-- **Type**: string
-- **Example**:
-```json
-"Acme Hospitality"
+"+1 (415) 622-1233"
 ```
 
