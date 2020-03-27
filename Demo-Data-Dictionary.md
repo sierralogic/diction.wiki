@@ -1,5 +1,5 @@
 # Demo Data Dictionary
-*generated: Fri Mar 27 09:32:29 PDT 2020*
+*generated: Fri Mar 27 09:57:28 PDT 2020*
 
 ## Document Index
 
@@ -70,9 +70,16 @@
 - **Optional (Unqualified)**: [ ]
 - **Required (Unqualified)**: [ ]
 - **Type**: :document
-- **Example**: (required and optional field(s))
+- **JSON Example**: (required and optional field(s))
+
 ```json
 { }
+```
+- **EDN Example**: (required and optional field(s))
+
+```clojure
+{}
+
 ```
 
 <a name="customer"></a>
@@ -85,23 +92,42 @@
 - **Optional (Unqualified)**: [ <a href="#active">active</a>, <a href="#address2">address2</a>, <a href="#email">email</a>, <a href="#cell_phone">cell_phone</a>, <a href="#work_phone">work_phone</a>, <a href="#home_phone">home_phone</a> ]
 - **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#first_name">first_name</a>, <a href="#last_name">last_name</a>, <a href="#address">address</a>, <a href="#province">province</a>, <a href="#city">city</a>, <a href="#country">country</a>, <a href="#province">province</a> ]
 - **Type**: :document
-- **Example**: (required and optional field(s))
+- **JSON Example**: (required and optional field(s))
+
 ```json
 {
-  "active" : true,
+  "active" : false,
   "address" : "34 Rue De Fleurs",
   "address2" : "Unit 42",
   "cell_phone" : "+42 34 2344 234",
   "city" : "Tokyo",
-  "country" : "FR",
-  "email" : "mulan@cater.io",
-  "first_name" : "Juan",
+  "country" : "US",
+  "email" : "jane@acme.org",
+  "first_name" : "Maria",
   "home_phone" : "+42 34 2344 234",
   "id" : "abcdef.id",
-  "last_name" : "Smith",
-  "province" : "NV",
-  "work_phone" : "+1 (415) 622-1233"
+  "last_name" : "Chang",
+  "province" : "ID",
+  "work_phone" : "+42 34 2344 234"
 }
+```
+- **EDN Example**: (required and optional field(s))
+
+```clojure
+{:active false,
+ :address "34 Rue De Fleurs",
+ :address2 "Unit 42",
+ :cell_phone "+42 34 2344 234",
+ :city "Tokyo",
+ :country "US",
+ :email "jane@acme.org",
+ :first_name "Maria",
+ :home_phone "+42 34 2344 234",
+ :id "abcdef.id",
+ :last_name "Chang",
+ :province "ID",
+ :work_phone "+42 34 2344 234"}
+
 ```
 
 <a name="line_item"></a>
@@ -112,18 +138,32 @@
 - **Optional (Unqualified)**: [ <a href="#amount">amount</a>, <a href="#total">total</a>, <a href="#subtotal">subtotal</a>, <a href="#charge">charge</a>, <a href="#fee">fee</a> ]
 - **Required (Unqualified)**: [ <a href="#product_id">product_id</a>, <a href="#count">count</a>, <a href="#unit_cost">unit_cost</a> ]
 - **Type**: :document
-- **Example**: (required and optional field(s))
+- **JSON Example**: (required and optional field(s))
+
 ```json
 {
-  "amount" : 0.34,
-  "charge" : 1.23,
-  "count" : 3,
-  "fee" : 99.99,
+  "amount" : 42.42,
+  "charge" : 0.34,
+  "count" : 12,
+  "fee" : 0.34,
   "product_id" : "id1",
   "subtotal" : 42.42,
-  "total" : 99.99,
-  "unit_cost" : 0.34
+  "total" : 42.42,
+  "unit_cost" : 1.23
 }
+```
+- **EDN Example**: (required and optional field(s))
+
+```clojure
+{:amount 42.42,
+ :charge 0.34,
+ :count 12,
+ :fee 0.34,
+ :product_id "id1",
+ :subtotal 42.42,
+ :total 42.42,
+ :unit_cost 1.23}
+
 ```
 
 <a name="manufacturer"></a>
@@ -134,20 +174,36 @@
 - **Optional (Unqualified)**: [ <a href="#address2">address2</a>, <a href="#contact_email">contact_email</a>, <a href="#phone">phone</a> ]
 - **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#name">name</a>, <a href="#address">address</a>, <a href="#city">city</a>, <a href="#province">province</a>, <a href="#postal_code">postal_code</a>, <a href="#country">country</a> ]
 - **Type**: :document
-- **Example**: (required and optional field(s))
+- **JSON Example**: (required and optional field(s))
+
 ```json
 {
   "address" : "34 Rue De Fleurs",
-  "address2" : "Suite 4100",
-  "city" : "London",
+  "address2" : "#10",
+  "city" : "Paris",
   "contact_email" : "mulan@kemper.io",
-  "country" : "CH",
+  "country" : "US",
   "id" : "id1",
   "name" : "Name A",
   "phone" : "+42 34 2344 234",
   "postal_code" : "NR14 7PZ",
   "province" : "WY"
 }
+```
+- **EDN Example**: (required and optional field(s))
+
+```clojure
+{:address "34 Rue De Fleurs",
+ :address2 "#10",
+ :city "Paris",
+ :contact_email "mulan@kemper.io",
+ :country "US",
+ :id "id1",
+ :name "Name A",
+ :phone "+42 34 2344 234",
+ :postal_code "NR14 7PZ",
+ :province "WY"}
+
 ```
 
 <a name="order"></a>
@@ -158,37 +214,51 @@
 - **Optional (Unqualified)**: [ <a href="#total">total</a>, <a href="#subtotal">subtotal</a>, <a href="#taxes">taxes</a>, <a href="#fees">fees</a>, <a href="#charges">charges</a> ]
 - **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#line_items">line_items</a>, <a href="#customer_id">customer_id</a>, <a href="#total">total</a>, <a href="#subtotal">subtotal</a>, <a href="#amount">amount</a> ]
 - **Type**: :document
-- **Example**: (required and optional field(s))
+- **JSON Example**: (required and optional field(s))
+
 ```json
 {
-  "amount" : 3.23,
-  "charges" : 99.99,
-  "customer_id" : "id1",
-  "fees" : 3.23,
+  "amount" : 1.23,
+  "charges" : 1.23,
+  "customer_id" : "id2",
+  "fees" : 0.34,
   "id" : "abcdef.id",
   "line_items" : [ {
-    "amount" : 1.23,
-    "charge" : 3.23,
-    "count" : 999,
-    "fee" : 1.23,
-    "product_id" : "abcdef.id",
-    "subtotal" : 42.42,
-    "total" : 3.23,
-    "unit_cost" : 99.99
-  }, {
     "amount" : 99.99,
-    "charge" : 99.99,
-    "count" : 3,
-    "fee" : 0.34,
-    "product_id" : "id2",
-    "subtotal" : 3.23,
+    "charge" : 42.42,
+    "count" : 4242,
+    "fee" : 99.99,
+    "product_id" : "id1",
+    "subtotal" : 0.34,
     "total" : 3.23,
     "unit_cost" : 42.42
   } ],
-  "subtotal" : 42.42,
-  "taxes" : 42.42,
-  "total" : 1.23
+  "subtotal" : 1.23,
+  "taxes" : 1.23,
+  "total" : 42.42
 }
+```
+- **EDN Example**: (required and optional field(s))
+
+```clojure
+{:amount 1.23,
+ :charges 1.23,
+ :customer_id "id2",
+ :fees 0.34,
+ :id "abcdef.id",
+ :line_items
+ [{:amount 99.99,
+   :charge 42.42,
+   :count 4242,
+   :fee 99.99,
+   :product_id "id1",
+   :subtotal 0.34,
+   :total 3.23,
+   :unit_cost 42.42}],
+ :subtotal 1.23,
+ :taxes 1.23,
+ :total 42.42}
+
 ```
 
 <a name="person"></a>
@@ -201,25 +271,46 @@
 - **Optional (Unqualified)**: [ <a href="#active">active</a>, <a href="#address2">address2</a>, <a href="#email">email</a>, <a href="#cell_phone">cell_phone</a>, <a href="#work_phone">work_phone</a>, <a href="#home_phone">home_phone</a>, <a href="#long_lat">long_lat</a>, <a href="#tags">tags</a> ]
 - **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#first_name">first_name</a>, <a href="#last_name">last_name</a>, <a href="#address">address</a>, <a href="#province">province</a>, <a href="#city">city</a>, <a href="#country">country</a>, <a href="#province">province</a> ]
 - **Type**: :document
-- **Example**: (required and optional field(s))
+- **JSON Example**: (required and optional field(s))
+
 ```json
 {
   "active" : true,
   "address" : "34 Rue De Fleurs",
-  "address2" : "#10",
+  "address2" : "Unit 42",
   "cell_phone" : "+1 (415) 622-1233",
-  "city" : "London",
-  "country" : "US",
+  "city" : "Las Vegas",
+  "country" : "CH",
   "email" : "mulan@cater.io",
   "first_name" : "Jane",
   "home_phone" : "+42 34 2344 234",
-  "id" : "abcdef.id",
-  "last_name" : "Smith",
-  "long_lat" : [ -169.04954194416206, -58.01633856213161 ],
-  "province" : "ID",
-  "tags" : [ "tag2", "tag3" ],
-  "work_phone" : "+1 (415) 622-1233"
+  "id" : "id1",
+  "last_name" : "Chang",
+  "long_lat" : [ -167.64556443390754, 13.668920290091691 ],
+  "province" : "WY",
+  "tags" : [ "tag4", "tag1", "tag99" ],
+  "work_phone" : "+42 34 2344 234"
 }
+```
+- **EDN Example**: (required and optional field(s))
+
+```clojure
+{:active true,
+ :address "34 Rue De Fleurs",
+ :address2 "Unit 42",
+ :cell_phone "+1 (415) 622-1233",
+ :city "Las Vegas",
+ :country "CH",
+ :email "mulan@cater.io",
+ :first_name "Jane",
+ :home_phone "+42 34 2344 234",
+ :id "id1",
+ :last_name "Chang",
+ :long_lat [-167.64556443390754 13.668920290091691],
+ :province "WY",
+ :tags #{"tag4" "tag1" "tag99"},
+ :work_phone "+42 34 2344 234"}
+
 ```
 
 <a name="product"></a>
@@ -230,15 +321,26 @@
 - **Optional (Unqualified)**: [ <a href="#sku">sku</a>, <a href="#count">count</a>, <a href="#manufacturer_id">manufacturer_id</a> ]
 - **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#unit_cost">unit_cost</a> ]
 - **Type**: :document
-- **Example**: (required and optional field(s))
+- **JSON Example**: (required and optional field(s))
+
 ```json
 {
-  "count" : 4242,
+  "count" : 342,
   "id" : "id1",
   "manufacturer_id" : "man99",
   "sku" : "sku2",
   "unit_cost" : 42.42
 }
+```
+- **EDN Example**: (required and optional field(s))
+
+```clojure
+{:count 342,
+ :id "id1",
+ :manufacturer_id "man99",
+ :sku "sku2",
+ :unit_cost 42.42}
+
 ```
 
 ## Fields
@@ -253,9 +355,16 @@
 - **Parent ID**: :diction/boolean
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Type**: :boolean
-- **Example**:
+- **JSON Example**:
+
 ```json
 false
+```
+- **EDN Example**:
+
+```clojure
+false
+
 ```
 
 <a name="address"></a>
@@ -271,9 +380,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"34 Rue De Fleurs"
+"123 Main St."
+```
+- **EDN Example**:
+
+```clojure
+"123 Main St."
+
 ```
 
 <a name="address2"></a>
@@ -289,9 +405,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"Apt. D"
+"Unit 42"
+```
+- **EDN Example**:
+
+```clojure
+"Unit 42"
+
 ```
 
 <a name="amount"></a>
@@ -305,9 +428,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#line_item">line_item</a>, <a href="#order">order</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
 0.34
+```
+- **EDN Example**:
+
+```clojure
+0.34
+
 ```
 
 <a name="cell_phone"></a>
@@ -323,9 +453,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "+42 34 2344 234"
+```
+- **EDN Example**:
+
+```clojure
+"+42 34 2344 234"
+
 ```
 
 <a name="charge"></a>
@@ -339,9 +476,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#line_item">line_item</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-1.23
+0.34
+```
+- **EDN Example**:
+
+```clojure
+0.34
+
 ```
 
 <a name="charges"></a>
@@ -355,9 +499,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#order">order</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-0.34
+1.23
+```
+- **EDN Example**:
+
+```clojure
+1.23
+
 ```
 
 <a name="city"></a>
@@ -373,9 +524,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "Paris"
+```
+- **EDN Example**:
+
+```clojure
+"Paris"
+
 ```
 
 <a name="contact_email"></a>
@@ -392,9 +550,16 @@ false
 - **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
 - **Regex Pattern**: ".+@.+..{2,20}"
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "mulan@kemper.io"
+```
+- **EDN Example**:
+
+```clojure
+"mulan@kemper.io"
+
 ```
 
 <a name="count"></a>
@@ -408,9 +573,16 @@ false
 - **Parent ID**: :diction/long
 - **Referenced By**: [ <a href="#product">product</a>, <a href="#line_item">line_item</a> ]
 - **Type**: :long
-- **Example**:
+- **JSON Example**:
+
 ```json
-4242
+342
+```
+- **EDN Example**:
+
+```clojure
+342
+
 ```
 
 <a name="country"></a>
@@ -426,9 +598,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"CH"
+"FR"
+```
+- **EDN Example**:
+
+```clojure
+"FR"
+
 ```
 
 <a name="customer_id"></a>
@@ -444,9 +623,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#order">order</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"id1"
+"abcdef.id"
+```
+- **EDN Example**:
+
+```clojure
+"abcdef.id"
+
 ```
 
 <a name="delivery_fee"></a>
@@ -459,9 +645,16 @@ false
 - **ID**: <a href="#delivery_fee">delivery_fee</a>
 - **Parent ID**: :diction/double
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
 3.23
+```
+- **EDN Example**:
+
+```clojure
+3.23
+
 ```
 
 <a name="email"></a>
@@ -478,9 +671,16 @@ false
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Regex Pattern**: ".+@.+..{2,20}"
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"mulan@cater.io"
+"jane@acme.org"
+```
+- **EDN Example**:
+
+```clojure
+"jane@acme.org"
+
 ```
 
 <a name="fee"></a>
@@ -494,9 +694,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#line_item">line_item</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-99.99
+3.23
+```
+- **EDN Example**:
+
+```clojure
+3.23
+
 ```
 
 <a name="fees"></a>
@@ -510,9 +717,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#order">order</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-0.34
+99.99
+```
+- **EDN Example**:
+
+```clojure
+99.99
+
 ```
 
 <a name="first_name"></a>
@@ -528,9 +742,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "Abhul"
+```
+- **EDN Example**:
+
+```clojure
+"Abhul"
+
 ```
 
 <a name="home_phone"></a>
@@ -546,9 +767,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "+1 (415) 622-1233"
+```
+- **EDN Example**:
+
+```clojure
+"+1 (415) 622-1233"
+
 ```
 
 <a name="id"></a>
@@ -564,9 +792,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#product">product</a>, <a href="#manufacturer">manufacturer</a>, <a href="#order">order</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "id2"
+```
+- **EDN Example**:
+
+```clojure
+"id2"
+
 ```
 
 <a name="ids"></a>
@@ -580,9 +815,16 @@ false
 - **ID**: <a href="#ids">ids</a>
 - **Type**: :vector
 - **Vector Of**: <a href="#id">id</a>
-- **Example**:
+- **JSON Example**:
+
 ```json
-[ "id1" ]
+[ "id2", "id2" ]
+```
+- **EDN Example**:
+
+```clojure
+["id2" "id2"]
+
 ```
 
 <a name="label"></a>
@@ -597,9 +839,16 @@ false
 - **Min**: 1
 - **Parent ID**: :diction/string
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "Label Z"
+```
+- **EDN Example**:
+
+```clojure
+"Label Z"
+
 ```
 
 <a name="last_name"></a>
@@ -615,9 +864,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"Smith"
+"Lopez"
+```
+- **EDN Example**:
+
+```clojure
+"Lopez"
+
 ```
 
 <a name="latitude"></a>
@@ -631,9 +887,16 @@ false
 - **Min**: -90.0
 - **Parent ID**: :diction/double
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-15.09479465297359
+-5.469965723100827
+```
+- **EDN Example**:
+
+```clojure
+-5.469965723100827
+
 ```
 
 <a name="line_items"></a>
@@ -648,36 +911,49 @@ false
 - **Referenced By**: [ <a href="#order">order</a> ]
 - **Type**: :vector
 - **Vector Of**: <a href="#line_item">line_item</a>
-- **Example**:
+- **JSON Example**:
+
 ```json
 [ {
   "amount" : 0.34,
-  "charge" : 3.23,
-  "count" : 999,
-  "fee" : 1.23,
-  "product_id" : "abcdef.id",
-  "subtotal" : 99.99,
-  "total" : 99.99,
-  "unit_cost" : 3.23
-}, {
-  "amount" : 42.42,
-  "charge" : 99.99,
-  "count" : 999,
-  "fee" : 0.34,
-  "product_id" : "id1",
-  "subtotal" : 42.42,
-  "total" : 99.99,
-  "unit_cost" : 1.23
+  "charge" : 42.42,
+  "count" : 4242,
+  "fee" : 42.42,
+  "product_id" : "id2",
+  "subtotal" : 3.23,
+  "total" : 0.34,
+  "unit_cost" : 42.42
 }, {
   "amount" : 3.23,
-  "charge" : 42.42,
-  "count" : 12,
-  "fee" : 42.42,
-  "product_id" : "abcdef.id",
-  "subtotal" : 1.23,
-  "total" : 99.99,
-  "unit_cost" : 42.42
+  "charge" : 99.99,
+  "count" : 4242,
+  "fee" : 3.23,
+  "product_id" : "id1",
+  "subtotal" : 3.23,
+  "total" : 42.42,
+  "unit_cost" : 3.23
 } ]
+```
+- **EDN Example**:
+
+```clojure
+[{:amount 0.34,
+  :charge 42.42,
+  :count 4242,
+  :fee 42.42,
+  :product_id "id2",
+  :subtotal 3.23,
+  :total 0.34,
+  :unit_cost 42.42}
+ {:amount 3.23,
+  :charge 99.99,
+  :count 4242,
+  :fee 3.23,
+  :product_id "id1",
+  :subtotal 3.23,
+  :total 42.42,
+  :unit_cost 3.23}]
+
 ```
 
 <a name="long_lat"></a>
@@ -690,9 +966,16 @@ false
 - **Referenced By**: [ <a href="#person">person</a> ]
 - **Tuple**: [ <a href="#longitude">longitude</a>, <a href="#latitude">latitude</a> ]
 - **Type**: :tuple
-- **Example**:
+- **JSON Example**:
+
 ```json
-[ 29.466746880192517, -31.10000472132969 ]
+[ -48.335990201061065, -88.9999327036184 ]
+```
+- **EDN Example**:
+
+```clojure
+[-48.335990201061065 -88.9999327036184]
+
 ```
 
 <a name="long_lats"></a>
@@ -708,9 +991,16 @@ false
 - **Min**: 1
 - **Type**: :vector
 - **Vector Of**: <a href="#long_lat">long_lat</a>
-- **Example**:
+- **JSON Example**:
+
 ```json
-[ [ -0.772406336473324, 38.49809755538453 ] ]
+[ [ -78.18319226293701, -11.395321846087725 ] ]
+```
+- **EDN Example**:
+
+```clojure
+[[-78.18319226293701 -11.395321846087725]]
+
 ```
 
 <a name="longitude"></a>
@@ -724,9 +1014,16 @@ false
 - **Min**: -180.0
 - **Parent ID**: :diction/double
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-66.82899259727364
+89.0736533927361
+```
+- **EDN Example**:
+
+```clojure
+89.0736533927361
+
 ```
 
 <a name="manufacturer_id"></a>
@@ -742,9 +1039,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#product">product</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"man3"
+"man2"
+```
+- **EDN Example**:
+
+```clojure
+"man2"
+
 ```
 
 <a name="name"></a>
@@ -760,9 +1064,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"Name #1"
+"Name A"
+```
+- **EDN Example**:
+
+```clojure
+"Name A"
+
 ```
 
 <a name="notes"></a>
@@ -777,9 +1088,16 @@ false
 - **Min**: 0
 - **Parent ID**: :diction/string
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"Some notes"
+"And more notes"
+```
+- **EDN Example**:
+
+```clojure
+"And more notes"
+
 ```
 
 <a name="notification_email"></a>
@@ -795,9 +1113,16 @@ false
 - **Parent ID**: :diction/string
 - **Regex Pattern**: ".+@.+..{2,20}"
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "orders@acme.org"
+```
+- **EDN Example**:
+
+```clojure
+"orders@acme.org"
+
 ```
 
 <a name="phone"></a>
@@ -813,9 +1138,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "+1 (415) 622-1233"
+```
+- **EDN Example**:
+
+```clojure
+"+1 (415) 622-1233"
+
 ```
 
 <a name="postal_code"></a>
@@ -831,9 +1163,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "89521"
+```
+- **EDN Example**:
+
+```clojure
+"89521"
+
 ```
 
 <a name="product_id"></a>
@@ -849,9 +1188,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#line_item">line_item</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "abcdef.id"
+```
+- **EDN Example**:
+
+```clojure
+"abcdef.id"
+
 ```
 
 <a name="province"></a>
@@ -867,9 +1213,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a>, <a href="#manufacturer">manufacturer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"WY"
+"NV"
+```
+- **EDN Example**:
+
+```clojure
+"NV"
+
 ```
 
 <a name="sales_tax"></a>
@@ -882,9 +1235,16 @@ false
 - **ID**: <a href="#sales_tax">sales_tax</a>
 - **Parent ID**: :diction/double
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-42.42
+0.34
+```
+- **EDN Example**:
+
+```clojure
+0.34
+
 ```
 
 <a name="sku"></a>
@@ -900,9 +1260,16 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#product">product</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"sku99"
+"sku1"
+```
+- **EDN Example**:
+
+```clojure
+"sku1"
+
 ```
 
 <a name="subtotal"></a>
@@ -916,9 +1283,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#line_item">line_item</a>, <a href="#order">order</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-1.23
+42.42
+```
+- **EDN Example**:
+
+```clojure
+42.42
+
 ```
 
 <a name="tag"></a>
@@ -933,9 +1307,16 @@ false
 - **Min**: 2
 - **Parent ID**: :diction/string
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
-"tag5"
+"tag4"
+```
+- **EDN Example**:
+
+```clojure
+"tag4"
+
 ```
 
 <a name="tags"></a>
@@ -952,9 +1333,16 @@ false
 - **Referenced By**: [ <a href="#person">person</a> ]
 - **Set Of**: <a href="#tag">tag</a>
 - **Type**: :set
-- **Example**:
+- **JSON Example**:
+
 ```json
 [ "tag6" ]
+```
+- **EDN Example**:
+
+```clojure
+#{"tag6"}
+
 ```
 
 <a name="tax"></a>
@@ -967,9 +1355,16 @@ false
 - **ID**: <a href="#tax">tax</a>
 - **Parent ID**: :diction/double
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-0.34
+1.23
+```
+- **EDN Example**:
+
+```clojure
+1.23
+
 ```
 
 <a name="taxes"></a>
@@ -983,9 +1378,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#order">order</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-99.99
+42.42
+```
+- **EDN Example**:
+
+```clojure
+42.42
+
 ```
 
 <a name="total"></a>
@@ -999,9 +1401,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#line_item">line_item</a>, <a href="#order">order</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
 3.23
+```
+- **EDN Example**:
+
+```clojure
+3.23
+
 ```
 
 <a name="unit_cost"></a>
@@ -1015,9 +1424,16 @@ false
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#product">product</a>, <a href="#line_item">line_item</a> ]
 - **Type**: :double
-- **Example**:
+- **JSON Example**:
+
 ```json
-1.23
+0.34
+```
+- **EDN Example**:
+
+```clojure
+0.34
+
 ```
 
 <a name="work_phone"></a>
@@ -1033,8 +1449,15 @@ false
 - **Parent ID**: :diction/string
 - **Referenced By**: [ <a href="#person">person</a>, <a href="#customer">customer</a> ]
 - **Type**: :string
-- **Example**:
+- **JSON Example**:
+
 ```json
 "+42 34 2344 234"
+```
+- **EDN Example**:
+
+```clojure
+"+42 34 2344 234"
+
 ```
 
