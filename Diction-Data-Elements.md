@@ -1,5 +1,5 @@
 # Diction Declarative Data Elements
-*generated: Fri Mar 27 09:27:16 PDT 2020*
+*generated: Fri Mar 27 09:37:08 PDT 2020*
 
 ## Document Index
 
@@ -51,29 +51,29 @@
 - **Example**: (required and optional field(s))
 ```json
 {
-  "enum" : "long",
-  "id" : "element2",
-  "max" : 50,
+  "enum" : "uuid",
+  "id" : "element99",
+  "max" : 10,
   "meta" : {
-    "description" : "description99",
-    "label" : "label1",
+    "description" : "description1",
+    "label" : "label2",
     "sensible-max" : 10,
-    "sensible-min" : 0,
-    "sensible-values" : [ false ],
-    "tags" : [ "tag2", "tag1" ]
+    "sensible-min" : 50,
+    "sensible-values" : [ false, true, 1.2, 1.2 ],
+    "tags" : [ "tag3", "tag6" ]
   },
-  "min" : 0,
-  "optional" : "ns/twitter",
-  "optional-un" : "tags",
-  "poly-vector-of" : "integer",
+  "min" : 1,
+  "optional" : [ "ns/email", "ns/alt-email", "ns/address2" ],
+  "optional-un" : [ "alt-phone", "tags", "twitter", "linkedin" ],
+  "poly-vector-of" : "double",
   "regex" : "\\d{7}",
   "regex-pattern" : "\\d{7}",
-  "required" : "ns/dob",
-  "required-un" : "dob",
-  "set-of" : "uuid",
-  "tuple" : "integer",
-  "type" : "text",
-  "vector-of" : "datetime"
+  "required" : [ "ns/id", "ns/label", "ns/active" ],
+  "required-un" : [ "id", "name", "dob" ],
+  "set-of" : "long",
+  "tuple" : "int",
+  "type" : "date",
+  "vector-of" : "keyword"
 }
 ```
 
@@ -90,12 +90,12 @@
 - **Example**: (required and optional field(s))
 ```json
 {
-  "description" : "description1",
-  "label" : "label99",
-  "sensible-max" : 5,
+  "description" : "description99",
+  "label" : "label2",
+  "sensible-max" : 10,
   "sensible-min" : 50,
-  "sensible-values" : [ false, false, false ],
-  "tags" : [ "tag2", "tag5", "tag3" ]
+  "sensible-values" : [ true, 0, false, "any-kw" ],
+  "tags" : [ "tag2", "tag5", "tag4", "tag1" ]
 }
 ```
 
@@ -115,7 +115,7 @@
 - **Type**: :any
 - **Example**:
 ```json
-:any-kw
+null
 ```
 
 <a name="diction_element_description"></a>
@@ -133,7 +133,7 @@
 - **Type**: :string
 - **Example**:
 ```json
-"description99"
+"description2"
 ```
 
 <a name="diction_element_enum"></a>
@@ -151,7 +151,7 @@
 - **Type**: :keyword
 - **Example**:
 ```json
-:keyword
+:date
 ```
 
 <a name="diction_element_field"></a>
@@ -168,7 +168,7 @@
 - **Type**: :keyword
 - **Example**:
 ```json
-:element2
+:element99
 ```
 
 <a name="diction_element_fields"></a>
@@ -183,7 +183,7 @@
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
 ```json
-[:element99 :element99]
+[:element2 :element1]
 ```
 
 <a name="diction_element_id"></a>
@@ -201,7 +201,7 @@
 - **Type**: :keyword
 - **Example**:
 ```json
-:element1
+:element2
 ```
 
 <a name="diction_element_label"></a>
@@ -255,7 +255,7 @@
 - **Type**: :integer
 - **Example**:
 ```json
-10
+1
 ```
 
 <a name="diction_element_optional"></a>
@@ -265,15 +265,15 @@
 - **Meta**: 
   - **Sensible Min**: 1
   - **Sensible Max**: 6
-  - **Description**: "Optional qualified elements (namespace ids) for a document/entity."
-  - **Sensible Values**: [ :ns/alt-phone, :ns/tags, :ns/twitter, :ns/linkedin ]
+  - **Description**: "Optional qualified elements (namespaced ids) for a document/entity."
+  - **Sensible Values**: [ [:ns/alt-phone :ns/tags :ns/twitter :ns/linkedin], [:ns/email :ns/alt-email :ns/address2] ]
 - **ID**: <a href="#diction_element_optional">diction-element/optional</a>
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
 ```json
-:ns/twitter
+[:ns/email :ns/alt-email :ns/address2]
 ```
 
 <a name="diction_element_optional_un"></a>
@@ -284,14 +284,14 @@
   - **Sensible Min**: 1
   - **Sensible Max**: 6
   - **Description**: "Optional unqualified elements (un-dnamespaced ids) for a document/entity."
-  - **Sensible Values**: [ :alt-phone, :tags, :twitter, :linkedin ]
+  - **Sensible Values**: [ [:alt-phone :tags :twitter :linkedin], [:email :alt-email :address2] ]
 - **ID**: <a href="#diction_element_optional_un">diction-element/optional-un</a>
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
 ```json
-:twitter
+[:email :alt-email :address2]
 ```
 
 <a name="diction_element_poly_vector_of"></a>
@@ -309,7 +309,7 @@
 - **Type**: :keyword
 - **Example**:
 ```json
-:int
+:long
 ```
 
 <a name="diction_element_regex"></a>
@@ -345,7 +345,7 @@
 - **Type**: :string
 - **Example**:
 ```json
-"\\d{7}"
+"\\d\\s[abc]"
 ```
 
 <a name="diction_element_required"></a>
@@ -356,14 +356,14 @@
   - **Sensible Min**: 1
   - **Sensible Max**: 6
   - **Description**: "Required qualified elements (namespaced ids) for a document/entity."
-  - **Sensible Values**: [ :ns/id, :ns/name, :ns/dob ]
+  - **Sensible Values**: [ [:ns/id :ns/name :ns/dob], [:ns/id :ns/label :ns/active] ]
 - **ID**: <a href="#diction_element_required">diction-element/required</a>
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
 ```json
-:ns/name
+[:ns/id :ns/name :ns/dob]
 ```
 
 <a name="diction_element_required_un"></a>
@@ -374,14 +374,14 @@
   - **Sensible Min**: 1
   - **Sensible Max**: 6
   - **Description**: "Required unqualified elements (un-namespaced ids) for a document/entity."
-  - **Sensible Values**: [ :id, :name, :dob ]
+  - **Sensible Values**: [ [:id :name :dob], [:id :label :active] ]
 - **ID**: <a href="#diction_element_required_un">diction-element/required-un</a>
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
 ```json
-:name
+[:id :name :dob]
 ```
 
 <a name="diction_element_sensible_max"></a>
@@ -399,7 +399,7 @@
 - **Type**: :integer
 - **Example**:
 ```json
-5
+10
 ```
 
 <a name="diction_element_sensible_min"></a>
@@ -417,7 +417,7 @@
 - **Type**: :integer
 - **Example**:
 ```json
-0
+1
 ```
 
 <a name="diction_element_sensible_value"></a>
@@ -434,7 +434,7 @@
 - **Type**: :any
 - **Example**:
 ```json
-:any-kw
+"any"
 ```
 
 <a name="diction_element_sensible_values"></a>
@@ -451,7 +451,7 @@
 - **Vector Of**: <a href="#diction_element_sensible_value">diction-element/sensible-value</a>
 - **Example**:
 ```json
-[ true, 1.2, false, true ]
+[ null ]
 ```
 
 <a name="diction_element_set_of"></a>
@@ -486,7 +486,7 @@
 - **Type**: :string
 - **Example**:
 ```json
-"tag6"
+"tag2"
 ```
 
 <a name="diction_element_tags"></a>
@@ -505,7 +505,7 @@
 - **Type**: :set
 - **Example**:
 ```json
-[ "tag2", "tag99" ]
+[ "tag3" ]
 ```
 
 <a name="diction_element_tuple"></a>
@@ -523,7 +523,7 @@
 - **Type**: :keyword
 - **Example**:
 ```json
-:string
+:uuid
 ```
 
 <a name="diction_element_type"></a>
@@ -541,7 +541,7 @@
 - **Type**: :keyword
 - **Example**:
 ```json
-:tuple
+:entity
 ```
 
 <a name="diction_element_vector_of"></a>
@@ -559,6 +559,6 @@
 - **Type**: :keyword
 - **Example**:
 ```json
-:double
+:datetime
 ```
 
