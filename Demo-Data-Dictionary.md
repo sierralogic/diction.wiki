@@ -1,10 +1,10 @@
 # Demo Data Dictionary
-*generated: Fri Mar 27 08:57:39 PDT 2020*
+*generated: Fri Mar 27 09:32:29 PDT 2020*
 
 ## Document Index
 
 - <a href="#additional_charge">additional_charge</a>
-- <a href="#customer">customer</a> (Customer)
+- <a href="#customer">customer</a>
 - <a href="#line_item">line_item</a>
 - <a href="#manufacturer">manufacturer</a>
 - <a href="#order">order</a>
@@ -18,17 +18,17 @@
 - <a href="#address2">address2</a>
 - <a href="#amount">amount</a>
 - <a href="#cell_phone">cell_phone</a>
-- <a href="#charge">charge</a> (Charge)
-- <a href="#charges">charges</a> (Charges)
+- <a href="#charge">charge</a>
+- <a href="#charges">charges</a>
 - <a href="#city">city</a>
 - <a href="#contact_email">contact_email</a>
 - <a href="#count">count</a>
 - <a href="#country">country</a>
-- <a href="#customer_id">customer_id</a> (Customer ID)
-- <a href="#delivery_fee">delivery_fee</a> (Delivery Fee)
+- <a href="#customer_id">customer_id</a>
+- <a href="#delivery_fee">delivery_fee</a>
 - <a href="#email">email</a>
 - <a href="#fee">fee</a>
-- <a href="#fees">fees</a> (Fees)
+- <a href="#fees">fees</a>
 - <a href="#first_name">first_name</a>
 - <a href="#home_phone">home_phone</a>
 - <a href="#id">id</a>
@@ -48,13 +48,13 @@
 - <a href="#postal_code">postal_code</a>
 - <a href="#product_id">product_id</a>
 - <a href="#province">province</a>
-- <a href="#sales_tax">sales_tax</a> (Sales Tax)
-- <a href="#sku">sku</a> (SKU)
+- <a href="#sales_tax">sales_tax</a>
+- <a href="#sku">sku</a>
 - <a href="#subtotal">subtotal</a>
 - <a href="#tag">tag</a>
 - <a href="#tags">tags</a>
 - <a href="#tax">tax</a>
-- <a href="#taxes">taxes</a> (Taxes)
+- <a href="#taxes">taxes</a>
 - <a href="#total">total</a>
 - <a href="#unit_cost">unit_cost</a>
 - <a href="#work_phone">work_phone</a>
@@ -81,27 +81,25 @@
 
 - **Meta**: 
   - **Description**: "Customer"
-  - **Label**: "Customer"
 - **ID**: <a href="#customer">customer</a>
 - **Optional (Unqualified)**: [ <a href="#active">active</a>, <a href="#address2">address2</a>, <a href="#email">email</a>, <a href="#cell_phone">cell_phone</a>, <a href="#work_phone">work_phone</a>, <a href="#home_phone">home_phone</a> ]
-- **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#label">label</a>, <a href="#first_name">first_name</a>, <a href="#last_name">last_name</a>, <a href="#address">address</a>, <a href="#province">province</a>, <a href="#city">city</a>, <a href="#country">country</a>, <a href="#province">province</a> ]
+- **Required (Unqualified)**: [ <a href="#id">id</a>, <a href="#first_name">first_name</a>, <a href="#last_name">last_name</a>, <a href="#address">address</a>, <a href="#province">province</a>, <a href="#city">city</a>, <a href="#country">country</a>, <a href="#province">province</a> ]
 - **Type**: :document
 - **Example**: (required and optional field(s))
 ```json
 {
-  "active" : false,
+  "active" : true,
   "address" : "34 Rue De Fleurs",
-  "address2" : "Apt. D",
-  "cell_phone" : "+1 (415) 622-1233",
+  "address2" : "Unit 42",
+  "cell_phone" : "+42 34 2344 234",
   "city" : "Tokyo",
-  "country" : "CH",
-  "email" : "jane@acme.org",
-  "first_name" : "Maria",
+  "country" : "FR",
+  "email" : "mulan@cater.io",
+  "first_name" : "Juan",
   "home_phone" : "+42 34 2344 234",
-  "id" : "id2",
-  "label" : "Label #1",
-  "last_name" : "Lopez",
-  "province" : "ID",
+  "id" : "abcdef.id",
+  "last_name" : "Smith",
+  "province" : "NV",
   "work_phone" : "+1 (415) 622-1233"
 }
 ```
@@ -117,14 +115,14 @@
 - **Example**: (required and optional field(s))
 ```json
 {
-  "amount" : 3.23,
-  "charge" : 42.42,
-  "count" : 999,
+  "amount" : 0.34,
+  "charge" : 1.23,
+  "count" : 3,
   "fee" : 99.99,
   "product_id" : "id1",
-  "subtotal" : 0.34,
-  "total" : 42.42,
-  "unit_cost" : 1.23
+  "subtotal" : 42.42,
+  "total" : 99.99,
+  "unit_cost" : 0.34
 }
 ```
 
@@ -139,16 +137,16 @@
 - **Example**: (required and optional field(s))
 ```json
 {
-  "address" : "123 Main St.",
+  "address" : "34 Rue De Fleurs",
   "address2" : "Suite 4100",
-  "city" : "Beijing",
+  "city" : "London",
   "contact_email" : "mulan@kemper.io",
   "country" : "CH",
   "id" : "id1",
   "name" : "Name A",
   "phone" : "+42 34 2344 234",
-  "postal_code" : "89521",
-  "province" : "ID"
+  "postal_code" : "NR14 7PZ",
+  "province" : "WY"
 }
 ```
 
@@ -163,24 +161,33 @@
 - **Example**: (required and optional field(s))
 ```json
 {
-  "amount" : 1.23,
-  "charges" : 3.23,
+  "amount" : 3.23,
+  "charges" : 99.99,
   "customer_id" : "id1",
-  "fees" : 1.23,
-  "id" : "id1",
+  "fees" : 3.23,
+  "id" : "abcdef.id",
   "line_items" : [ {
     "amount" : 1.23,
-    "charge" : 0.34,
-    "count" : 12,
-    "fee" : 42.42,
-    "product_id" : "id1",
-    "subtotal" : 99.99,
-    "total" : 42.42,
-    "unit_cost" : 3.23
+    "charge" : 3.23,
+    "count" : 999,
+    "fee" : 1.23,
+    "product_id" : "abcdef.id",
+    "subtotal" : 42.42,
+    "total" : 3.23,
+    "unit_cost" : 99.99
+  }, {
+    "amount" : 99.99,
+    "charge" : 99.99,
+    "count" : 3,
+    "fee" : 0.34,
+    "product_id" : "id2",
+    "subtotal" : 3.23,
+    "total" : 3.23,
+    "unit_cost" : 42.42
   } ],
-  "subtotal" : 1.23,
-  "taxes" : 0.34,
-  "total" : 0.34
+  "subtotal" : 42.42,
+  "taxes" : 42.42,
+  "total" : 1.23
 }
 ```
 
@@ -198,19 +205,19 @@
 ```json
 {
   "active" : true,
-  "address" : "123 Main St.",
+  "address" : "34 Rue De Fleurs",
   "address2" : "#10",
-  "cell_phone" : "+42 34 2344 234",
-  "city" : "Las Vegas",
-  "country" : "FR",
-  "email" : "jane@acme.org",
-  "first_name" : "Maria",
-  "home_phone" : "+1 (415) 622-1233",
-  "id" : "id2",
-  "last_name" : "Chang",
-  "long_lat" : [ -21.651103263566483, 18.47666560831688 ],
-  "province" : "NV",
-  "tags" : [ "tag5", "tag3", "tag4" ],
+  "cell_phone" : "+1 (415) 622-1233",
+  "city" : "London",
+  "country" : "US",
+  "email" : "mulan@cater.io",
+  "first_name" : "Jane",
+  "home_phone" : "+42 34 2344 234",
+  "id" : "abcdef.id",
+  "last_name" : "Smith",
+  "long_lat" : [ -169.04954194416206, -58.01633856213161 ],
+  "province" : "ID",
+  "tags" : [ "tag2", "tag3" ],
   "work_phone" : "+1 (415) 622-1233"
 }
 ```
@@ -226,10 +233,10 @@
 - **Example**: (required and optional field(s))
 ```json
 {
-  "count" : 3,
+  "count" : 4242,
   "id" : "id1",
-  "manufacturer_id" : "man2",
-  "sku" : "sku99",
+  "manufacturer_id" : "man99",
+  "sku" : "sku2",
   "unit_cost" : 42.42
 }
 ```
@@ -248,7 +255,7 @@
 - **Type**: :boolean
 - **Example**:
 ```json
-true
+false
 ```
 
 <a name="address"></a>
@@ -266,7 +273,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"123 Main St."
+"34 Rue De Fleurs"
 ```
 
 <a name="address2"></a>
@@ -284,7 +291,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"Unit 42"
+"Apt. D"
 ```
 
 <a name="amount"></a>
@@ -300,7 +307,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
-3.23
+0.34
 ```
 
 <a name="cell_phone"></a>
@@ -328,14 +335,13 @@ true
 - **Meta**: 
   - **Description**: "Charge"
   - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
-  - **Label**: "Charge"
 - **ID**: <a href="#charge">charge</a>
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#line_item">line_item</a> ]
 - **Type**: :double
 - **Example**:
 ```json
-0.34
+1.23
 ```
 
 <a name="charges"></a>
@@ -345,14 +351,13 @@ true
 - **Meta**: 
   - **Description**: "Charges"
   - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
-  - **Label**: "Charges"
 - **ID**: <a href="#charges">charges</a>
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#order">order</a> ]
 - **Type**: :double
 - **Example**:
 ```json
-99.99
+0.34
 ```
 
 <a name="city"></a>
@@ -370,7 +375,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"London"
+"Paris"
 ```
 
 <a name="contact_email"></a>
@@ -405,7 +410,7 @@ true
 - **Type**: :long
 - **Example**:
 ```json
-12
+4242
 ```
 
 <a name="country"></a>
@@ -423,7 +428,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"FR"
+"CH"
 ```
 
 <a name="customer_id"></a>
@@ -433,7 +438,6 @@ true
 - **Meta**: 
   - **Description**: "Customer ID"
   - **Sensible Values**: [ "id1", "id2", "abcdef.id" ]
-  - **Label**: "Customer ID"
 - **ID**: <a href="#customer_id">customer_id</a>
 - **Max**: 64
 - **Min**: 0
@@ -452,13 +456,12 @@ true
 - **Meta**: 
   - **Description**: "Delivery fee"
   - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
-  - **Label**: "Delivery Fee"
 - **ID**: <a href="#delivery_fee">delivery_fee</a>
 - **Parent ID**: :diction/double
 - **Type**: :double
 - **Example**:
 ```json
-99.99
+3.23
 ```
 
 <a name="email"></a>
@@ -493,7 +496,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
-42.42
+99.99
 ```
 
 <a name="fees"></a>
@@ -503,14 +506,13 @@ true
 - **Meta**: 
   - **Description**: "Fees"
   - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
-  - **Label**: "Fees"
 - **ID**: <a href="#fees">fees</a>
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#order">order</a> ]
 - **Type**: :double
 - **Example**:
 ```json
-1.23
+0.34
 ```
 
 <a name="first_name"></a>
@@ -528,7 +530,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"Juan"
+"Abhul"
 ```
 
 <a name="home_phone"></a>
@@ -546,7 +548,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"+42 34 2344 234"
+"+1 (415) 622-1233"
 ```
 
 <a name="id"></a>
@@ -564,7 +566,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"abcdef.id"
+"id2"
 ```
 
 <a name="ids"></a>
@@ -580,7 +582,7 @@ true
 - **Vector Of**: <a href="#id">id</a>
 - **Example**:
 ```json
-[ "id2" ]
+[ "id1" ]
 ```
 
 <a name="label"></a>
@@ -594,11 +596,10 @@ true
 - **Max**: 100
 - **Min**: 1
 - **Parent ID**: :diction/string
-- **Referenced By**: [ <a href="#customer">customer</a> ]
 - **Type**: :string
 - **Example**:
 ```json
-"Label #1"
+"Label Z"
 ```
 
 <a name="last_name"></a>
@@ -616,7 +617,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"Lopez"
+"Smith"
 ```
 
 <a name="latitude"></a>
@@ -632,7 +633,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
--5.420207018404454
+15.09479465297359
 ```
 
 <a name="line_items"></a>
@@ -653,20 +654,29 @@ true
   "amount" : 0.34,
   "charge" : 3.23,
   "count" : 999,
-  "fee" : 42.42,
-  "product_id" : "id2",
-  "subtotal" : 42.42,
-  "total" : 1.23,
-  "unit_cost" : 42.42
+  "fee" : 1.23,
+  "product_id" : "abcdef.id",
+  "subtotal" : 99.99,
+  "total" : 99.99,
+  "unit_cost" : 3.23
 }, {
-  "amount" : 99.99,
+  "amount" : 42.42,
   "charge" : 99.99,
-  "count" : 342,
+  "count" : 999,
   "fee" : 0.34,
   "product_id" : "id1",
-  "subtotal" : 3.23,
-  "total" : 42.42,
-  "unit_cost" : 99.99
+  "subtotal" : 42.42,
+  "total" : 99.99,
+  "unit_cost" : 1.23
+}, {
+  "amount" : 3.23,
+  "charge" : 42.42,
+  "count" : 12,
+  "fee" : 42.42,
+  "product_id" : "abcdef.id",
+  "subtotal" : 1.23,
+  "total" : 99.99,
+  "unit_cost" : 42.42
 } ]
 ```
 
@@ -682,7 +692,7 @@ true
 - **Type**: :tuple
 - **Example**:
 ```json
-[ -175.462624876922, 49.14096630720664 ]
+[ 29.466746880192517, -31.10000472132969 ]
 ```
 
 <a name="long_lats"></a>
@@ -700,7 +710,7 @@ true
 - **Vector Of**: <a href="#long_lat">long_lat</a>
 - **Example**:
 ```json
-[ [ 131.93261999115862, -45.08045427806875 ] ]
+[ [ -0.772406336473324, 38.49809755538453 ] ]
 ```
 
 <a name="longitude"></a>
@@ -716,7 +726,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
--87.3967189618834
+66.82899259727364
 ```
 
 <a name="manufacturer_id"></a>
@@ -769,7 +779,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"Notes are here"
+"Some notes"
 ```
 
 <a name="notification_email"></a>
@@ -805,7 +815,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"+42 34 2344 234"
+"+1 (415) 622-1233"
 ```
 
 <a name="postal_code"></a>
@@ -823,7 +833,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"NR14 7PZ"
+"89521"
 ```
 
 <a name="product_id"></a>
@@ -859,7 +869,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"NV"
+"WY"
 ```
 
 <a name="sales_tax"></a>
@@ -869,13 +879,12 @@ true
 - **Meta**: 
   - **Description**: "Sales Tax"
   - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
-  - **Label**: "Sales Tax"
 - **ID**: <a href="#sales_tax">sales_tax</a>
 - **Parent ID**: :diction/double
 - **Type**: :double
 - **Example**:
 ```json
-1.23
+42.42
 ```
 
 <a name="sku"></a>
@@ -884,7 +893,6 @@ true
 
 - **Meta**: 
   - **Description**: "SKU"
-  - **Label**: "SKU"
   - **Sensible Values**: [ "sku1", "sku2", "sku99" ]
 - **ID**: <a href="#sku">sku</a>
 - **Max**: 50
@@ -910,7 +918,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
-42.42
+1.23
 ```
 
 <a name="tag"></a>
@@ -927,7 +935,7 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"tag3"
+"tag5"
 ```
 
 <a name="tags"></a>
@@ -946,7 +954,7 @@ true
 - **Type**: :set
 - **Example**:
 ```json
-[ "tag5", "tag4", "tag1" ]
+[ "tag6" ]
 ```
 
 <a name="tax"></a>
@@ -961,7 +969,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
-99.99
+0.34
 ```
 
 <a name="taxes"></a>
@@ -971,7 +979,6 @@ true
 - **Meta**: 
   - **Description**: "Taxes"
   - **Sensible Values**: [ 3.23, 0.34, 99.99, 42.42, 1.23 ]
-  - **Label**: "Taxes"
 - **ID**: <a href="#taxes">taxes</a>
 - **Parent ID**: :diction/double
 - **Referenced By**: [ <a href="#order">order</a> ]
@@ -994,7 +1001,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
-99.99
+3.23
 ```
 
 <a name="unit_cost"></a>
@@ -1010,7 +1017,7 @@ true
 - **Type**: :double
 - **Example**:
 ```json
-3.23
+1.23
 ```
 
 <a name="work_phone"></a>
@@ -1028,6 +1035,6 @@ true
 - **Type**: :string
 - **Example**:
 ```json
-"+1 (415) 622-1233"
+"+42 34 2344 234"
 ```
 
