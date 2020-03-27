@@ -1,5 +1,5 @@
 # Diction Declarative Data Elements
-*generated: Fri Mar 27 09:37:08 PDT 2020*
+*generated: Fri Mar 27 09:51:22 PDT 2020*
 
 ## Document Index
 
@@ -49,32 +49,60 @@
 - **Required (Unqualified)**: [ <a href="#diction_element_id">diction-element/id</a>, <a href="#diction_element_type">diction-element/type</a> ]
 - **Type**: :document
 - **Example**: (required and optional field(s))
+
+  - **JSON**
 ```json
 {
-  "enum" : "uuid",
-  "id" : "element99",
-  "max" : 10,
+  "enum" : "integer",
+  "id" : "element2",
+  "max" : 5,
   "meta" : {
-    "description" : "description1",
+    "description" : "description99",
     "label" : "label2",
-    "sensible-max" : 10,
-    "sensible-min" : 50,
-    "sensible-values" : [ false, true, 1.2, 1.2 ],
-    "tags" : [ "tag3", "tag6" ]
+    "sensible-max" : 5,
+    "sensible-min" : 0,
+    "sensible-values" : [ false ],
+    "tags" : [ "tag1", "tag99" ]
   },
-  "min" : 1,
-  "optional" : [ "ns/email", "ns/alt-email", "ns/address2" ],
-  "optional-un" : [ "alt-phone", "tags", "twitter", "linkedin" ],
+  "min" : 0,
+  "optional" : [ "ns/alt-phone", "ns/tags", "ns/twitter", "ns/linkedin" ],
+  "optional-un" : [ "email", "alt-email", "address2" ],
   "poly-vector-of" : "double",
   "regex" : "\\d{7}",
   "regex-pattern" : "\\d{7}",
-  "required" : [ "ns/id", "ns/label", "ns/active" ],
+  "required" : [ "ns/id", "ns/name", "ns/dob" ],
   "required-un" : [ "id", "name", "dob" ],
-  "set-of" : "long",
+  "set-of" : "date",
   "tuple" : "int",
-  "type" : "date",
-  "vector-of" : "keyword"
+  "type" : "poly-vector",
+  "vector-of" : "float"
 }
+```
+  - **Clojure**
+```clojure
+{:enum :integer,
+ :id :element2,
+ :max 5,
+ :meta
+ {:description "description99",
+  :label "label2",
+  :sensible-max 5,
+  :sensible-min 0,
+  :sensible-values [false],
+  :tags #{"tag1" "tag99"}},
+ :min 0,
+ :optional [:ns/alt-phone :ns/tags :ns/twitter :ns/linkedin],
+ :optional-un [:email :alt-email :address2],
+ :poly-vector-of :double,
+ :regex #"\d{7}",
+ :regex-pattern "\\d{7}",
+ :required [:ns/id :ns/name :ns/dob],
+ :required-un [:id :name :dob],
+ :set-of :date,
+ :tuple :int,
+ :type :poly-vector,
+ :vector-of :float}
+
 ```
 
 <a name="diction_element_meta"></a>
@@ -88,15 +116,27 @@
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :document
 - **Example**: (required and optional field(s))
+
+  - **JSON**
 ```json
 {
   "description" : "description99",
-  "label" : "label2",
+  "label" : "label99",
   "sensible-max" : 10,
   "sensible-min" : 50,
-  "sensible-values" : [ true, 0, false, "any-kw" ],
-  "tags" : [ "tag2", "tag5", "tag4", "tag1" ]
+  "sensible-values" : [ null, true ],
+  "tags" : [ "tag2" ]
 }
+```
+  - **Clojure**
+```clojure
+{:description "description99",
+ :label "label99",
+ :sensible-max 10,
+ :sensible-min 50,
+ :sensible-values [nil true],
+ :tags #{"tag2"}}
+
 ```
 
 ## Fields
@@ -114,8 +154,15 @@
 - **Parent ID**: :diction/string
 - **Type**: :any
 - **Example**:
+
+  - **JSON**
 ```json
 null
+```
+  - **Clojure**
+```clojure
+nil
+
 ```
 
 <a name="diction_element_description"></a>
@@ -132,8 +179,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_meta">diction-element/meta</a> ]
 - **Type**: :string
 - **Example**:
+
+  - **JSON**
 ```json
 "description2"
+```
+  - **Clojure**
+```clojure
+"description2"
+
 ```
 
 <a name="diction_element_enum"></a>
@@ -150,8 +204,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:date
+"uuid"
+```
+  - **Clojure**
+```clojure
+:uuid
+
 ```
 
 <a name="diction_element_field"></a>
@@ -167,8 +228,15 @@ null
 - **Parent ID**: :diction/keyword
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:element99
+"element1"
+```
+  - **Clojure**
+```clojure
+:element1
+
 ```
 
 <a name="diction_element_fields"></a>
@@ -182,8 +250,15 @@ null
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
+
+  - **JSON**
 ```json
-[:element2 :element1]
+[ "element2", "element1", "element2" ]
+```
+  - **Clojure**
+```clojure
+[:element2 :element1 :element2]
+
 ```
 
 <a name="diction_element_id"></a>
@@ -200,8 +275,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:element2
+"element1"
+```
+  - **Clojure**
+```clojure
+:element1
+
 ```
 
 <a name="diction_element_label"></a>
@@ -218,8 +300,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_meta">diction-element/meta</a> ]
 - **Type**: :string
 - **Example**:
+
+  - **JSON**
 ```json
-"label1"
+"label99"
+```
+  - **Clojure**
+```clojure
+"label99"
+
 ```
 
 <a name="diction_element_max"></a>
@@ -236,8 +325,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :integer
 - **Example**:
+
+  - **JSON**
 ```json
 50
+```
+  - **Clojure**
+```clojure
+50
+
 ```
 
 <a name="diction_element_min"></a>
@@ -254,8 +350,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :integer
 - **Example**:
+
+  - **JSON**
 ```json
 1
+```
+  - **Clojure**
+```clojure
+1
+
 ```
 
 <a name="diction_element_optional"></a>
@@ -272,8 +375,15 @@ null
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
+
+  - **JSON**
 ```json
-[:ns/email :ns/alt-email :ns/address2]
+[ "ns/alt-phone", "ns/tags", "ns/twitter", "ns/linkedin" ]
+```
+  - **Clojure**
+```clojure
+[:ns/alt-phone :ns/tags :ns/twitter :ns/linkedin]
+
 ```
 
 <a name="diction_element_optional_un"></a>
@@ -290,8 +400,15 @@ null
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
+
+  - **JSON**
 ```json
+[ "email", "alt-email", "address2" ]
+```
+  - **Clojure**
+```clojure
 [:email :alt-email :address2]
+
 ```
 
 <a name="diction_element_poly_vector_of"></a>
@@ -308,8 +425,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:long
+"text"
+```
+  - **Clojure**
+```clojure
+:text
+
 ```
 
 <a name="diction_element_regex"></a>
@@ -326,8 +450,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :any
 - **Example**:
+
+  - **JSON**
 ```json
 "\\d{7}"
+```
+  - **Clojure**
+```clojure
+#"\d{7}"
+
 ```
 
 <a name="diction_element_regex_pattern"></a>
@@ -344,8 +475,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :string
 - **Example**:
+
+  - **JSON**
 ```json
 "\\d\\s[abc]"
+```
+  - **Clojure**
+```clojure
+"\\d\\s[abc]"
+
 ```
 
 <a name="diction_element_required"></a>
@@ -362,8 +500,15 @@ null
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
+
+  - **JSON**
 ```json
+[ "ns/id", "ns/name", "ns/dob" ]
+```
+  - **Clojure**
+```clojure
 [:ns/id :ns/name :ns/dob]
+
 ```
 
 <a name="diction_element_required_un"></a>
@@ -380,8 +525,15 @@ null
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_field">diction-element/field</a>
 - **Example**:
+
+  - **JSON**
 ```json
+[ "id", "name", "dob" ]
+```
+  - **Clojure**
+```clojure
 [:id :name :dob]
+
 ```
 
 <a name="diction_element_sensible_max"></a>
@@ -398,8 +550,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_meta">diction-element/meta</a> ]
 - **Type**: :integer
 - **Example**:
+
+  - **JSON**
 ```json
 10
+```
+  - **Clojure**
+```clojure
+10
+
 ```
 
 <a name="diction_element_sensible_min"></a>
@@ -416,8 +575,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_meta">diction-element/meta</a> ]
 - **Type**: :integer
 - **Example**:
+
+  - **JSON**
 ```json
 1
+```
+  - **Clojure**
+```clojure
+1
+
 ```
 
 <a name="diction_element_sensible_value"></a>
@@ -433,8 +599,15 @@ null
 - **Parent ID**: :diction/string
 - **Type**: :any
 - **Example**:
+
+  - **JSON**
 ```json
-"any"
+1.2
+```
+  - **Clojure**
+```clojure
+1.2
+
 ```
 
 <a name="diction_element_sensible_values"></a>
@@ -450,8 +623,15 @@ null
 - **Type**: :vector
 - **Vector Of**: <a href="#diction_element_sensible_value">diction-element/sensible-value</a>
 - **Example**:
+
+  - **JSON**
 ```json
-[ null ]
+[ "any-kw", false, true ]
+```
+  - **Clojure**
+```clojure
+[:any-kw false true]
+
 ```
 
 <a name="diction_element_set_of"></a>
@@ -468,8 +648,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:kw
+"text"
+```
+  - **Clojure**
+```clojure
+:text
+
 ```
 
 <a name="diction_element_tag"></a>
@@ -485,8 +672,15 @@ null
 - **Parent ID**: :diction/string
 - **Type**: :string
 - **Example**:
+
+  - **JSON**
 ```json
-"tag2"
+"tag5"
+```
+  - **Clojure**
+```clojure
+"tag5"
+
 ```
 
 <a name="diction_element_tags"></a>
@@ -504,8 +698,15 @@ null
 - **Set Of**: <a href="#diction_element_tag">diction-element/tag</a>
 - **Type**: :set
 - **Example**:
+
+  - **JSON**
 ```json
-[ "tag3" ]
+[ "tag2", "tag6", "tag99" ]
+```
+  - **Clojure**
+```clojure
+#{"tag2" "tag6" "tag99"}
+
 ```
 
 <a name="diction_element_tuple"></a>
@@ -522,8 +723,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:uuid
+"date"
+```
+  - **Clojure**
+```clojure
+:date
+
 ```
 
 <a name="diction_element_type"></a>
@@ -540,8 +748,15 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:entity
+"double"
+```
+  - **Clojure**
+```clojure
+:double
+
 ```
 
 <a name="diction_element_vector_of"></a>
@@ -558,7 +773,14 @@ null
 - **Referenced By**: [ <a href="#diction_element_data_element">diction-element/data-element</a> ]
 - **Type**: :keyword
 - **Example**:
+
+  - **JSON**
 ```json
-:datetime
+"text"
+```
+  - **Clojure**
+```clojure
+:text
+
 ```
 
